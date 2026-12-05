@@ -37,7 +37,7 @@ class NotificationPolicyTests(unittest.TestCase):
                 post.assert_not_called()
                 audio.assert_not_called()
 
-    def test_each_notifiable_severity_sends_with_here(self):
+    def test_each_notifiable_severity_sends_with_here_and_automatic_audio(self):
         for level in ("HIGH", "CRITICAL"):
             with self.subTest(level=level):
                 code, out, err, post, audio = self.run_cli(
@@ -47,13 +47,13 @@ class NotificationPolicyTests(unittest.TestCase):
                 self.assertEqual(err, "")
                 self.assertIn("<!here>", post.call_args.args[1])
                 self.assertIn(f"事案{level}", post.call_args.args[1])
-                audio.assert_not_called()
+                audio.assert_called_once_with(f"{level}。事案{level}。要約{level}")
 
     def test_mixed_report_excludes_lower_severities_from_text_audio_and_count(self):
         code, out, err, post, audio = self.run_cli({
             "window_start": "2026-01-01T00:00:00Z",
             "window_end": "2026-01-02T00:00:00Z",
-            "findings": [finding(s) for s in cli.SEVERITIES], "audio": True,
+            "findings": [finding(s) for s in cli.SEVERITIES],
             "notify": False, "mention": "none", "message": "事案MEDIUM",
             "audio_text": "事案LOW",
         }, webhook=True)
@@ -70,6 +70,16 @@ class NotificationPolicyTests(unittest.TestCase):
                     self.assertIn(f"事案{level}", content)
                 else:
                     self.assertNotIn(f"事案{level}", content)
+
+    def test_legacy_audio_flag_cannot_disable_important_report_audio(self):
+        for flag in (False, True):
+            with self.subTest(audio=flag):
+                code, out, err, post, audio = self.run_cli(
+                    {"findings": [finding("HIGH")], "audio": flag}, webhook=True)
+                self.assertEqual(code, 0)
+                audio.assert_called_once_with("HIGH。事案HIGH。要約HIGH")
+                self.assertIn("test.wav", out)
+                post.assert_called_once()
 
     def test_all_findings_are_validated_even_when_not_notifiable(self):
         for bad in ({**finding("MEDIUM"), "summary": ""}, finding("UNKNOWN")):
@@ -90,7 +100,7 @@ class NotificationPolicyTests(unittest.TestCase):
         with patch.object(cli, "create_voicevox_audio", side_effect=RuntimeError("音声合成失敗")), \
                 patch.object(cli, "post_to_slack") as post, \
                 patch.dict(os.environ, {"SLACK_WEBHOOK_URL": "https://example.invalid/test"}), \
-                patch("sys.stdin", io.StringIO(json.dumps({"findings": [finding("HIGH")], "audio": True}))), \
+                patch("sys.stdin", io.StringIO(json.dumps({"findings": [finding("HIGH")]}))), \
                 redirect_stderr(io.StringIO()):
             self.assertEqual(cli.main(), 2)
             post.assert_not_called()
