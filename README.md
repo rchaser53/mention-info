@@ -82,4 +82,4 @@ Codexのローカルスケジュールで対象プロジェクトを選び、[CO
 mention-info-notify < report.json
 ```
 
-CLIは通知対象があるのに`SLACK_WEBHOOK_URL`が設定されていない場合や、SlackがWebhook要求を拒否した場合にエラー終了します。以前のサプライチェーン専用形式（`findings`配列）も後方互換のため受け付けます。サプライチェーン調査ではこの`findings`形式を使い、全重要度を渡してください。CLIがHIGH/CRITICALだけを選択し、`<!here>`付きで投稿します。MEDIUM/LOWのみ・空配列の場合はWebhook設定なしで正常終了し、通信しません。HIGH／CRITICALがある場合は、`audio`の指定にかかわらず、CLIが通知対象だけから読み上げ文を作り、ローカルVOICEVOX Engineでずんだもん（ノーマル）のWAVとクレジットを自動生成します。`VOICEVOX_ENGINE_URL`の既定値は`http://127.0.0.1:50021`、保存先は`artifacts/audio/`（`VOICEVOX_OUTPUT_DIR`で変更可能）です。従来のbooleanの`audio`フィールドも入力として受け付けますが、`false`でも音声生成は無効になりません。音声合成に失敗した場合はSlackへ送信せずエラー終了します。汎用通知形式の音声生成は引き続き`audio_text`を指定した場合だけです。
+CLIは通知対象があるのに`SLACK_WEBHOOK_URL`が設定されていない場合や、SlackがWebhook要求を拒否した場合にエラー終了します。以前のサプライチェーン専用形式（`findings`配列）も後方互換のため受け付けます。サプライチェーン調査ではこの`findings`形式を使い、全重要度を渡してください。CLIがHIGH/CRITICALだけを選択し、`<!here>`付きで投稿します。MEDIUM/LOWのみ・空配列の場合はWebhook設定なしで正常終了し、通信しません。`audio: true`を指定すると、CLIが通知対象だけから読み上げ文を作って音声を合成します。

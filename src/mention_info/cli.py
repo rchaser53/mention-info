@@ -43,7 +43,6 @@ def validate_report(report: Any) -> dict[str, Any]:
             "source": _optional_text(item.get("source")),
         })
 
-    # 旧レポートのaudio指定は型検証のみ継続し、重要事案の自動音声生成には使わない。
     audio = report.get("audio", False)
     if not isinstance(audio, bool):
         raise ValueError("audio はbooleanで指定してください")
@@ -193,9 +192,10 @@ def main() -> int:
             message = format_message(report)
             selected = notification_findings(report)
             count = len(selected)
-            audio_text = "\n".join(
-                f"{item['severity']}。{item['title']}。{item['summary']}" for item in selected
-            )
+            if report["audio"]:
+                audio_text = "\n".join(
+                    f"{item['severity']}。{item['title']}。{item['summary']}" for item in selected
+                )
             no_notification = "HIGH／CRITICALの確認済み事案はありません。Slack通知は送信しませんでした。"
             success_message = f"Slackに{count}件の事案を通知しました。"
         else:
