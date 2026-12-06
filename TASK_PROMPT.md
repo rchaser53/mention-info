@@ -41,6 +41,7 @@ HIGHまたはCRITICALにするには、パッケージレジストリなど信�
 {
   "window_start": "2026-01-01T00:00:00Z",
   "window_end": "2026-01-02T00:00:00Z",
+  "audio": true,
   "findings": [
     {
       "title": "確認済み事案の日本語タイトル",
@@ -54,6 +55,6 @@ HIGHまたはCRITICALにするには、パッケージレジストリなど信�
 }
 ```
 
-確認できた事案がない場合は`findings`を空配列にします。HIGH／CRITICALがある場合、CLIは`audio`の指定にかかわらず通知対象だけから読み上げ文を作り、VOICEVOX Engineを使ってずんだもん（ノーマル）のWAV音声とクレジットを`artifacts/audio/`に保存します。通知対象がなければ、音声合成・Webhook通信は行いません。音声合成に失敗した場合はエラーとし、Slackへ送信しません。
+確認できた事案がない場合は`findings`を空配列にします。`audio: true`の場合、CLIはHIGH／CRITICALだけから読み上げ文を作り、VOICEVOX Engineを使ってずんだもん（ノーマル）のWAV音声とクレジットを`artifacts/audio/`に保存します。通知対象がなければ、音声合成・Webhook通信は行いません。音声合成に失敗した場合はエラーとし、Slackへ送信しません。
 
 調査した情報源、UTC対象期間、重要度ごとの全件数、CLIの実行結果と通知状態を実行サマリーに記載してください。
