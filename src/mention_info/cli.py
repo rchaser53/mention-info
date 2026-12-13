@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import socket
+import ssl
 import sys
 import urllib.parse
 import urllib.error
@@ -127,22 +129,41 @@ def format_notification(notification: dict[str, Any]) -> str:
     return notification["message"]
 
 
+class SlackDeliveryError(RuntimeError):
+    def __init__(self, message: str, *, uncertain: bool):
+        super().__init__(message)
+        self.uncertain = uncertain
+
+
 def post_to_slack(webhook_url: str, message: str) -> None:
     payload = json.dumps({"text": message}, ensure_ascii=False).encode("utf-8")
     request = urllib.request.Request(
-        webhook_url,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
+        webhook_url, data=payload,
+        headers={"Content-Type": "application/json"}, method="POST",
     )
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
             if not 200 <= response.status < 300:
-                raise RuntimeError(f"Slack WebhookがHTTP {response.status}を返しました")
+                raise SlackDeliveryError(
+                    f"Slack WebhookがHTTP {response.status}を返しました",
+                    uncertain=response.status >= 500,
+                )
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"Slack WebhookがHTTP {exc.code}を返しました") from exc
+        exc.close()
+        raise SlackDeliveryError(
+            f"Slack WebhookがHTTP {exc.code}を返しました", uncertain=exc.code >= 500,
+        ) from exc
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Slack Webhookに接続できませんでした: {exc.reason}") from exc
+        # 接続成立前の失敗は再試行可能。応答待ちなどは送信済みの可能性を残す。
+        unsent = isinstance(exc.reason, (
+            socket.gaierror, ConnectionRefusedError, ssl.SSLCertVerificationError,
+        ))
+        raise SlackDeliveryError(
+            "Slack Webhookに接続できませんでした" if unsent else "Slack送信結果が未確定です",
+            uncertain=not unsent,
+        ) from exc
+    except (TimeoutError, OSError) as exc:
+        raise SlackDeliveryError("Slack送信結果が未確定です", uncertain=True) from exc
 
 
 def create_voicevox_audio(text: str) -> Path:
@@ -185,11 +206,16 @@ def create_voicevox_audio(text: str) -> Path:
     return audio_path
 
 
-def _deliver(message: str, audio_text: str = "") -> Path | None:
+def _prepare_delivery(audio_text: str) -> tuple[str, Path | None]:
     webhook_url = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
     if not webhook_url:
         raise ValueError("Slackへ通知するには SLACK_WEBHOOK_URL が必要です")
     audio_path = create_voicevox_audio(audio_text) if audio_text else None
+    return webhook_url, audio_path
+
+
+def _deliver(message: str, audio_text: str = "") -> Path | None:
+    webhook_url, audio_path = _prepare_delivery(audio_text)
     post_to_slack(webhook_url, message)
     return audio_path
 
@@ -203,6 +229,11 @@ def notify_report(report: dict[str, Any]) -> int:
     path = history_path()
     # 履歴の確認からSlack送信・保存まで同じロックを保持する。
     with locked_history(path) as history:
+        if history["pending"]:
+            raise RuntimeError(
+                "過去のSlack送信結果が未確定です。自動再送せず、"
+                "Slackと投稿履歴JSONのpendingを照合してください"
+            )
         seen = set(history["articles"])
         selected = []
         for item in candidates:
@@ -220,15 +251,31 @@ def notify_report(report: dict[str, Any]) -> int:
             audio_text = "\n".join(
                 f"{item['severity']}。{item['title']}。{item['summary']}" for item in selected
             )
-        # 送信前に保存先へ書けることを確認。失敗時に投稿済み扱いにはしない。
+        # 音声生成より先に保存先の書き込みを検証する。
         save_history(path, history)
-        audio_path = _deliver(message, audio_text)
+        webhook_url, audio_path = _prepare_delivery(audio_text)
+        attempted_at = datetime.now(timezone.utc).isoformat()
+        for item in selected:
+            history["pending"][article_key(item["url"])] = {
+                "url": item["url"], "title": item["title"],
+                "severity": item["severity"], "attempted_at": attempted_at,
+            }
+        # 送信前に永続化。通信中断・プロセス停止でも次回の再送を防ぐ。
+        save_history(path, history)
+        try:
+            post_to_slack(webhook_url, message)
+        except SlackDeliveryError as exc:
+            if not exc.uncertain:
+                history["pending"].clear()
+                save_history(path, history)
+            raise
         posted_at = datetime.now(timezone.utc).isoformat()
         for item in selected:
             history["articles"][article_key(item["url"])] = {
                 "url": item["url"], "title": item["title"],
                 "severity": item["severity"], "posted_at": posted_at,
             }
+        history["pending"].clear()
         try:
             save_history(path, history)
         except OSError as exc:

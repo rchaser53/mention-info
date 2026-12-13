@@ -1,6 +1,9 @@
 import io
 import json
 import os
+import socket
+import ssl
+import urllib.error
 import subprocess
 import sys
 import tempfile
@@ -27,14 +30,14 @@ class NotificationPolicyTests(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
 
-    def run_cli(self, payload, webhook=False):
+    def run_cli(self, payload, webhook=False, delivery_error=None):
         output, errors = io.StringIO(), io.StringIO()
         env = {"MENTION_INFO_HISTORY_PATH": str(self.history)}
         if webhook:
             env["SLACK_WEBHOOK_URL"] = "https://example.invalid/test"
         with patch.dict(os.environ, env, clear=True), \
                 patch("sys.stdin", io.StringIO(json.dumps(payload))), \
-                patch.object(cli, "post_to_slack") as post, \
+                patch.object(cli, "post_to_slack", side_effect=delivery_error) as post, \
                 patch.object(cli, "create_voicevox_audio", return_value=Path("test.wav")) as audio, \
                 redirect_stdout(output), redirect_stderr(errors):
             code = cli.main()
@@ -169,7 +172,7 @@ class NotificationPolicyTests(unittest.TestCase):
         post.assert_called_once()
 
     def test_delivery_failure_does_not_mark_articles_as_posted(self):
-        with patch.object(cli, "post_to_slack", side_effect=RuntimeError("送信失敗")), \
+        with patch.object(cli, "post_to_slack", side_effect=cli.SlackDeliveryError("送信失敗", uncertain=False)), \
                 patch.dict(os.environ, {"SLACK_WEBHOOK_URL": "https://example.invalid/test"}), \
                 patch("sys.stdin", io.StringIO(json.dumps({"findings": [finding("HIGH")]}))), \
                 redirect_stderr(io.StringIO()):
@@ -205,7 +208,7 @@ class NotificationPolicyTests(unittest.TestCase):
         def save(path, history):
             nonlocal calls
             calls += 1
-            if calls == 2:
+            if calls == 3:
                 raise OSError("保存失敗")
             original(path, history)
         with patch.object(cli, "save_history", side_effect=save):
@@ -215,6 +218,81 @@ class NotificationPolicyTests(unittest.TestCase):
         self.assertIn("Slack送信は成功", err)
         self.assertIn("再送せず", err)
         post.assert_called_once()
+
+    def test_uncertain_delivery_is_not_automatically_retried(self):
+        payload = {"findings": [finding("HIGH")]}
+        code, out, err, post, audio = self.run_cli(
+            payload, webhook=True, delivery_error=TimeoutError("応答待ちタイムアウト"))
+        self.assertEqual(code, 2)
+        code, out, err, post, audio = self.run_cli(payload, webhook=True)
+        self.assertEqual(code, 2)
+        post.assert_not_called()
+        self.assertIn("送信結果が未確定", err)
+
+    def test_success_followed_by_save_failure_is_not_automatically_retried(self):
+        original = save_history
+        calls = 0
+        def save(path, history):
+            nonlocal calls
+            calls += 1
+            if calls == 3:
+                raise OSError("保存失敗")
+            original(path, history)
+        payload = {"findings": [finding("HIGH")]}
+        with patch.object(cli, "save_history", side_effect=save):
+            self.assertEqual(self.run_cli(payload, webhook=True)[0], 2)
+        code, out, err, post, audio = self.run_cli(payload, webhook=True)
+        self.assertEqual(code, 2)
+        post.assert_not_called()
+
+    def test_actual_webhook_errors_classify_confirmed_and_uncertain_failures(self):
+        cases = [
+            (urllib.error.URLError(socket.gaierror(-2, "DNS失敗")), False),
+            (urllib.error.URLError(ConnectionRefusedError("接続拒否")), False),
+            (urllib.error.URLError(ssl.SSLCertVerificationError("証明書検証失敗")), False),
+            (urllib.error.HTTPError("https://example.invalid/secret", 400, "拒否", {}, None), False),
+            (urllib.error.HTTPError("https://example.invalid/secret", 503, "障害", {}, None), True),
+            (urllib.error.URLError(TimeoutError("応答なし")), True),
+            (TimeoutError("応答なし"), True),
+        ]
+        for failure, uncertain in cases:
+            with self.subTest(failure=type(failure).__name__, uncertain=uncertain):
+                with patch.object(cli.urllib.request, "urlopen", side_effect=failure):
+                    with self.assertRaises(cli.SlackDeliveryError) as caught:
+                        cli.post_to_slack("https://example.invalid/secret", "架空通知")
+                self.assertEqual(caught.exception.uncertain, uncertain)
+                self.assertNotIn("secret", str(caught.exception))
+
+    def test_old_history_without_pending_still_suppresses_articles(self):
+        item = finding("HIGH")
+        self.history.write_text(json.dumps({"schema_version": 1, "articles": {
+            item["url"]: {**item, "posted_at": "2026-12-01T00:00:00Z"},
+        }}))
+        code, out, err, post, audio = self.run_cli({"findings": [item]})
+        self.assertEqual(code, 0)
+        post.assert_not_called()
+
+    def test_abrupt_process_exit_leaves_pending_and_prevents_next_delivery(self):
+        script = """
+import os
+from mention_info import cli
+cli.post_to_slack = lambda *args: os._exit(42)
+raise SystemExit(cli.main())
+"""
+        env = {**os.environ, "PYTHONPATH": str(Path(cli.__file__).resolve().parents[1]),
+               "SLACK_WEBHOOK_URL": "https://example.invalid/test"}
+        payload = {"findings": [finding("HIGH")]}
+        result = subprocess.run([sys.executable, "-c", script],
+                                input=json.dumps(payload), capture_output=True,
+                                text=True, env=env, timeout=10)
+        self.assertEqual(result.returncode, 42)
+        history = json.loads(self.history.read_text())
+        self.assertEqual(history["articles"], {})
+        self.assertEqual(set(history["pending"]), {finding("HIGH")["url"]})
+        code, out, err, post, audio = self.run_cli(payload, webhook=True)
+        self.assertEqual(code, 2)
+        post.assert_not_called()
+        audio.assert_not_called()
 
     def test_history_lock_is_held_during_slack_delivery(self):
         probe = """
@@ -284,9 +362,12 @@ raise SystemExit(cli.main())
 
     def test_history_default_is_independent_of_cwd_and_source_checkout(self):
         with patch.dict(os.environ, {}, clear=True), patch.object(Path, "home", return_value=Path(self.temp.name)):
-            self.assertEqual(history_path(), Path(self.temp.name) / ".local/state/mention-info/posted-articles.json")
+            self.assertEqual(history_path(), (Path(self.temp.name) / ".local/state/mention-info/posted-articles.json").resolve())
         with patch.dict(os.environ, {"XDG_STATE_HOME": self.temp.name}, clear=True):
-            self.assertEqual(history_path(), Path(self.temp.name) / "mention-info/posted-articles.json")
+            self.assertEqual(history_path(), (Path(self.temp.name) / "mention-info/posted-articles.json").resolve())
+        with patch.dict(os.environ, {"XDG_STATE_HOME": "relative"}, clear=True), \
+                patch.object(Path, "home", return_value=Path(self.temp.name)):
+            self.assertEqual(history_path(), (Path(self.temp.name) / ".local/state/mention-info/posted-articles.json").resolve())
 
     def test_generic_notification_remains_compatible(self):
         code, out, err, post, audio = self.run_cli(
