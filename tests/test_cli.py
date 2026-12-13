@@ -294,6 +294,35 @@ raise SystemExit(cli.main())
         post.assert_not_called()
         audio.assert_not_called()
 
+    def test_invalid_webhook_configuration_does_not_leave_pending_or_leak_value(self):
+        payload = {"findings": [finding("HIGH")], "audio": True}
+        for value in ("secret-token", "ftp://example.invalid/secret-token",
+                      "https:///secret-token", "https://example.invalid:bad/secret-token",
+                      "https://example.invalid/secret-token\ninvalid"):
+            with self.subTest(value=value):
+                output, errors = io.StringIO(), io.StringIO()
+                with patch.dict(os.environ, {"SLACK_WEBHOOK_URL": value}), \
+                        patch("sys.stdin", io.StringIO(json.dumps(payload))), \
+                        patch.object(cli, "post_to_slack") as post, \
+                        patch.object(cli, "create_voicevox_audio") as audio, \
+                        redirect_stdout(output), redirect_stderr(errors):
+                    code = cli.main()
+                self.assertEqual(code, 2)
+                post.assert_not_called()
+                audio.assert_not_called()
+                self.assertNotIn("secret-token", errors.getvalue())
+                if self.history.exists():
+                    self.assertEqual(json.loads(self.history.read_text())["pending"], {})
+        self.assertEqual(self.run_cli(payload, webhook=True)[0], 0)
+
+    def test_malformed_webhook_request_is_rejected_without_disclosing_url(self):
+        for value in ("secret-token", "https://example.invalid:bad/secret-token"):
+            with self.subTest(value=value), patch.object(cli.urllib.request, "urlopen") as request:
+                with self.assertRaises(ValueError) as error:
+                    cli.post_to_slack(value, "架空通知")
+                self.assertNotIn("secret-token", str(error.exception))
+                request.assert_not_called()
+
     def test_history_lock_is_held_during_slack_delivery(self):
         probe = """
 import fcntl, sys

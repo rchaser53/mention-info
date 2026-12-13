@@ -135,7 +135,21 @@ class SlackDeliveryError(RuntimeError):
         self.uncertain = uncertain
 
 
+def _validate_webhook_url(webhook_url: str) -> None:
+    # urllibの例外には入力URLが含まれるため、履歴更新前に値を伏せて検証する。
+    try:
+        parsed = urllib.parse.urlsplit(webhook_url)
+        if (parsed.scheme not in ("http", "https") or not parsed.hostname
+                or not webhook_url.isascii()
+                or any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in webhook_url)):
+            raise ValueError
+        parsed.port  # 非数値・範囲外のポートも送信前に拒否する。
+    except ValueError:
+        raise ValueError("SLACK_WEBHOOK_URLには有効なHTTP／HTTPS URLを指定してください") from None
+
+
 def post_to_slack(webhook_url: str, message: str) -> None:
+    _validate_webhook_url(webhook_url)
     payload = json.dumps({"text": message}, ensure_ascii=False).encode("utf-8")
     request = urllib.request.Request(
         webhook_url, data=payload,
@@ -210,6 +224,7 @@ def _prepare_delivery(audio_text: str) -> tuple[str, Path | None]:
     webhook_url = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
     if not webhook_url:
         raise ValueError("Slackへ通知するには SLACK_WEBHOOK_URL が必要です")
+    _validate_webhook_url(webhook_url)
     audio_path = create_voicevox_audio(audio_text) if audio_text else None
     return webhook_url, audio_path
 
