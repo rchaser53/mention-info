@@ -5,3 +5,7 @@ __pycache__/
 
 tasks/japanese-cup-handle/state.json
 artifacts/audio/
+
+# 投稿履歴（保存先をリポジトリ内に変更した場合も追跡しない）
+posted-articles.json
+posted-articles.json.lock

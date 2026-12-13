@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import socket
+import ssl
 import sys
 import urllib.parse
 import urllib.error
@@ -11,6 +13,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from mention_info.history import article_key, history_path, locked_history, save_history
 
 SEVERITIES = ("LOW", "MEDIUM", "HIGH", "CRITICAL")
 NOTIFICATION_SEVERITIES = frozenset(("HIGH", "CRITICAL"))
@@ -125,22 +129,55 @@ def format_notification(notification: dict[str, Any]) -> str:
     return notification["message"]
 
 
+class SlackDeliveryError(RuntimeError):
+    def __init__(self, message: str, *, uncertain: bool):
+        super().__init__(message)
+        self.uncertain = uncertain
+
+
+def _validate_webhook_url(webhook_url: str) -> None:
+    # urllibの例外には入力URLが含まれるため、履歴更新前に値を伏せて検証する。
+    try:
+        parsed = urllib.parse.urlsplit(webhook_url)
+        if (parsed.scheme not in ("http", "https") or not parsed.hostname
+                or not webhook_url.isascii()
+                or any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in webhook_url)):
+            raise ValueError
+        parsed.port  # 非数値・範囲外のポートも送信前に拒否する。
+    except ValueError:
+        raise ValueError("SLACK_WEBHOOK_URLには有効なHTTP／HTTPS URLを指定してください") from None
+
+
 def post_to_slack(webhook_url: str, message: str) -> None:
+    _validate_webhook_url(webhook_url)
     payload = json.dumps({"text": message}, ensure_ascii=False).encode("utf-8")
     request = urllib.request.Request(
-        webhook_url,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
+        webhook_url, data=payload,
+        headers={"Content-Type": "application/json"}, method="POST",
     )
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
             if not 200 <= response.status < 300:
-                raise RuntimeError(f"Slack WebhookがHTTP {response.status}を返しました")
+                raise SlackDeliveryError(
+                    f"Slack WebhookがHTTP {response.status}を返しました",
+                    uncertain=response.status >= 500,
+                )
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"Slack WebhookがHTTP {exc.code}を返しました") from exc
+        exc.close()
+        raise SlackDeliveryError(
+            f"Slack WebhookがHTTP {exc.code}を返しました", uncertain=exc.code >= 500,
+        ) from exc
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Slack Webhookに接続できませんでした: {exc.reason}") from exc
+        # 接続成立前の失敗は再試行可能。応答待ちなどは送信済みの可能性を残す。
+        unsent = isinstance(exc.reason, (
+            socket.gaierror, ConnectionRefusedError, ssl.SSLCertVerificationError,
+        ))
+        raise SlackDeliveryError(
+            "Slack Webhookに接続できませんでした" if unsent else "Slack送信結果が未確定です",
+            uncertain=not unsent,
+        ) from exc
+    except (TimeoutError, OSError) as exc:
+        raise SlackDeliveryError("Slack送信結果が未確定です", uncertain=True) from exc
 
 
 def create_voicevox_audio(text: str) -> Path:
@@ -183,42 +220,106 @@ def create_voicevox_audio(text: str) -> Path:
     return audio_path
 
 
+def _prepare_delivery(audio_text: str) -> tuple[str, Path | None]:
+    webhook_url = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
+    if not webhook_url:
+        raise ValueError("Slackへ通知するには SLACK_WEBHOOK_URL が必要です")
+    _validate_webhook_url(webhook_url)
+    audio_path = create_voicevox_audio(audio_text) if audio_text else None
+    return webhook_url, audio_path
+
+
+def _deliver(message: str, audio_text: str = "") -> Path | None:
+    webhook_url, audio_path = _prepare_delivery(audio_text)
+    post_to_slack(webhook_url, message)
+    return audio_path
+
+
+def notify_report(report: dict[str, Any]) -> int:
+    candidates = notification_findings(report)
+    if not candidates:
+        print("HIGH／CRITICALの確認済み事案はありません。Slack通知は送信しませんでした。")
+        return 0
+
+    path = history_path()
+    # 履歴の確認からSlack送信・保存まで同じロックを保持する。
+    with locked_history(path) as history:
+        if history["pending"]:
+            raise RuntimeError(
+                "過去のSlack送信結果が未確定です。自動再送せず、"
+                "Slackと投稿履歴JSONのpendingを照合してください"
+            )
+        seen = set(history["articles"])
+        selected = []
+        for item in candidates:
+            key = article_key(item["url"])
+            if key not in seen:
+                selected.append(item)
+                seen.add(key)
+        if not selected:
+            print("HIGH／CRITICALの事案はすべて投稿済みです。Slack通知は送信しませんでした。")
+            return 0
+        fresh_report = {**report, "findings": selected}
+        message = format_message(fresh_report)
+        audio_text = ""
+        if report["audio"]:
+            audio_text = "\n".join(
+                f"{item['severity']}。{item['title']}。{item['summary']}" for item in selected
+            )
+        # 音声生成より先に保存先の書き込みを検証する。
+        save_history(path, history)
+        webhook_url, audio_path = _prepare_delivery(audio_text)
+        attempted_at = datetime.now(timezone.utc).isoformat()
+        for item in selected:
+            history["pending"][article_key(item["url"])] = {
+                "url": item["url"], "title": item["title"],
+                "severity": item["severity"], "attempted_at": attempted_at,
+            }
+        # 送信前に永続化。通信中断・プロセス停止でも次回の再送を防ぐ。
+        save_history(path, history)
+        try:
+            post_to_slack(webhook_url, message)
+        except SlackDeliveryError as exc:
+            if not exc.uncertain:
+                history["pending"].clear()
+                save_history(path, history)
+            raise
+        posted_at = datetime.now(timezone.utc).isoformat()
+        for item in selected:
+            history["articles"][article_key(item["url"])] = {
+                "url": item["url"], "title": item["title"],
+                "severity": item["severity"], "posted_at": posted_at,
+            }
+        history["pending"].clear()
+        try:
+            save_history(path, history)
+        except OSError as exc:
+            raise RuntimeError(
+                "Slack送信は成功しましたが投稿履歴を保存できませんでした。"
+                "再送せず、投稿履歴を確認してください"
+            ) from exc
+    print(f"Slackに{len(selected)}件の事案を通知しました。")
+    if audio_path:
+        print(f"音声ファイルを作成しました: {audio_path}")
+    return 0
+
+
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
-        audio_text = ""
         if isinstance(payload, dict) and "findings" in payload:
-            report = validate_report(payload)
-            message = format_message(report)
-            selected = notification_findings(report)
-            count = len(selected)
-            if report["audio"]:
-                audio_text = "\n".join(
-                    f"{item['severity']}。{item['title']}。{item['summary']}" for item in selected
-                )
-            no_notification = "HIGH／CRITICALの確認済み事案はありません。Slack通知は送信しませんでした。"
-            success_message = f"Slackに{count}件の事案を通知しました。"
-        else:
-            notification = validate_notification(payload)
-            message = format_notification(notification)
-            audio_text = notification.get("audio_text", "")
-            no_notification = "通知不要と判定されたため、Slack通知は送信しませんでした。"
-            success_message = "Slackに通知しました。"
+            return notify_report(validate_report(payload))
+        notification = validate_notification(payload)
+        message = format_notification(notification)
         if not message:
-            print(no_notification)
+            print("通知不要と判定されたため、Slack通知は送信しませんでした。")
             return 0
-        webhook_url = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
-        if not webhook_url:
-            raise ValueError("Slackへ通知するには SLACK_WEBHOOK_URL が必要です")
-        audio_path = None
-        if audio_text:
-            audio_path = create_voicevox_audio(audio_text)
-        post_to_slack(webhook_url, message)
-        print(success_message)
+        audio_path = _deliver(message, notification.get("audio_text", ""))
+        print("Slackに通知しました。")
         if audio_path:
             print(f"音声ファイルを作成しました: {audio_path}")
         return 0
-    except (ValueError, json.JSONDecodeError, RuntimeError) as exc:
+    except (ValueError, OSError, RuntimeError) as exc:
         print(f"エラー: {exc}", file=sys.stderr)
         return 2
 
