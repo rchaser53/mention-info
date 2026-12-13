@@ -1,12 +1,16 @@
 import io
 import json
 import os
+import subprocess
+import sys
+import tempfile
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 from unittest.mock import patch
 
 from mention_info import cli
+from mention_info.history import history_path, save_history
 
 
 def finding(severity):
@@ -15,9 +19,19 @@ def finding(severity):
 
 
 class NotificationPolicyTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.history = Path(self.temp.name) / "posted-articles.json"
+        env = patch.dict(os.environ, {"MENTION_INFO_HISTORY_PATH": str(self.history)})
+        env.start()
+        self.addCleanup(env.stop)
+
     def run_cli(self, payload, webhook=False):
         output, errors = io.StringIO(), io.StringIO()
-        env = {"SLACK_WEBHOOK_URL": "https://example.invalid/test"} if webhook else {}
+        env = {"MENTION_INFO_HISTORY_PATH": str(self.history)}
+        if webhook:
+            env["SLACK_WEBHOOK_URL"] = "https://example.invalid/test"
         with patch.dict(os.environ, env, clear=True), \
                 patch("sys.stdin", io.StringIO(json.dumps(payload))), \
                 patch.object(cli, "post_to_slack") as post, \
@@ -94,6 +108,185 @@ class NotificationPolicyTests(unittest.TestCase):
                 redirect_stderr(io.StringIO()):
             self.assertEqual(cli.main(), 2)
             post.assert_not_called()
+
+    def test_repeated_article_is_not_sent_even_if_title_or_severity_changes(self):
+        article = finding("HIGH")
+        self.assertEqual(self.run_cli({"findings": [article]}, webhook=True)[0], 0)
+        stored = json.loads(self.history.read_text())["articles"][article["url"]]
+        self.assertEqual(stored["title"], article["title"])
+        self.assertEqual(stored["severity"], "HIGH")
+        self.assertTrue(stored["posted_at"])
+        changed = {**article, "title": "更新記事", "severity": "CRITICAL"}
+        code, out, err, post, audio = self.run_cli({"findings": [changed], "audio": True})
+        self.assertEqual(code, 0)  # 投稿済みならWebhookも不要
+        self.assertIn("すべて投稿済み", out)
+        post.assert_not_called()
+        audio.assert_not_called()
+
+    def test_only_new_articles_appear_in_text_count_audio_and_history(self):
+        self.run_cli({"findings": [finding("HIGH")]}, webhook=True)
+        code, out, err, post, audio = self.run_cli({
+            "findings": [finding(s) for s in cli.SEVERITIES], "audio": True,
+        }, webhook=True)
+        self.assertEqual(code, 0)
+        self.assertIn("Slackに1件", out)
+        self.assertIn("<!here>", post.call_args.args[1])
+        for content in (post.call_args.args[1], audio.call_args.args[0]):
+            self.assertIn("事案CRITICAL", content)
+            for level in ("LOW", "MEDIUM", "HIGH"):
+                self.assertNotIn(f"事案{level}", content)
+        self.assertEqual(set(json.loads(self.history.read_text())["articles"]), {
+            finding("HIGH")["url"], finding("CRITICAL")["url"],
+        })
+
+    def test_duplicate_urls_and_fragments_in_one_report_are_sent_once(self):
+        article = finding("HIGH")
+        code, out, err, post, audio = self.run_cli({"findings": [
+            article, {**article, "url": article["url"] + "#details"}, article,
+        ]}, webhook=True)
+        self.assertEqual(code, 0)
+        self.assertIn("Slackに1件", out)
+        self.assertEqual(post.call_args.args[1].count("事案HIGH"), 1)
+        self.assertEqual(len(json.loads(self.history.read_text())["articles"]), 1)
+
+    def test_queries_are_preserved_as_distinct_articles(self):
+        article = finding("HIGH")
+        code, out, err, post, audio = self.run_cli({"findings": [
+            {**article, "url": "https://example.com/article?id=1"},
+            {**article, "url": "https://example.com/article?id=2"},
+        ]}, webhook=True)
+        self.assertEqual(code, 0)
+        self.assertIn("Slackに2件", out)
+
+    def test_low_medium_do_not_create_history_or_suppress_later_high(self):
+        article = finding("MEDIUM")
+        self.run_cli({"findings": [article]})
+        self.assertFalse(self.history.exists())
+        code, out, err, post, audio = self.run_cli({
+            "findings": [{**article, "severity": "HIGH"}],
+        }, webhook=True)
+        self.assertEqual(code, 0)
+        post.assert_called_once()
+
+    def test_delivery_failure_does_not_mark_articles_as_posted(self):
+        with patch.object(cli, "post_to_slack", side_effect=RuntimeError("送信失敗")), \
+                patch.dict(os.environ, {"SLACK_WEBHOOK_URL": "https://example.invalid/test"}), \
+                patch("sys.stdin", io.StringIO(json.dumps({"findings": [finding("HIGH")]}))), \
+                redirect_stderr(io.StringIO()):
+            self.assertEqual(cli.main(), 2)
+        self.assertEqual(json.loads(self.history.read_text())["articles"], {})
+        self.assertEqual(self.run_cli({"findings": [finding("HIGH")]}, webhook=True)[0], 0)
+        self.assertEqual(len(json.loads(self.history.read_text())["articles"]), 1)
+
+    def test_corrupt_or_invalid_history_stops_before_delivery(self):
+        for text in ('{', '[]', '{"schema_version": 9}',
+                     '{"schema_version": 1, "articles": []}',
+                     '{"schema_version": 1, "articles": {"x": {}}}'):
+            with self.subTest(text=text):
+                self.history.write_text(text)
+                code, out, err, post, audio = self.run_cli(
+                    {"findings": [finding("HIGH")]}, webhook=True)
+                self.assertEqual(code, 2)
+                post.assert_not_called()
+                audio.assert_not_called()
+                self.assertEqual(self.history.read_text(), text)
+
+    def test_unwritable_history_stops_before_delivery(self):
+        with patch.object(cli, "save_history", side_effect=OSError("書き込み不可")):
+            code, out, err, post, audio = self.run_cli(
+                {"findings": [finding("HIGH")], "audio": True}, webhook=True)
+        self.assertEqual(code, 2)
+        post.assert_not_called()
+        audio.assert_not_called()
+
+    def test_post_delivery_save_failure_is_reported_without_retry(self):
+        original = save_history
+        calls = 0
+        def save(path, history):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("保存失敗")
+            original(path, history)
+        with patch.object(cli, "save_history", side_effect=save):
+            code, out, err, post, audio = self.run_cli(
+                {"findings": [finding("HIGH")]}, webhook=True)
+        self.assertEqual(code, 2)
+        self.assertIn("Slack送信は成功", err)
+        self.assertIn("再送せず", err)
+        post.assert_called_once()
+
+    def test_history_lock_is_held_during_slack_delivery(self):
+        probe = """
+import fcntl, sys
+with open(sys.argv[1], 'a') as lock:
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit(0)
+    sys.exit(1)
+"""
+        def check_lock(*args):
+            result = subprocess.run([sys.executable, "-c", probe,
+                                     str(self.history) + ".lock"], timeout=10)
+            self.assertEqual(result.returncode, 0)
+        with patch.object(cli, "post_to_slack", side_effect=check_lock), \
+                patch.dict(os.environ, {"SLACK_WEBHOOK_URL": "https://example.invalid/test"}), \
+                patch("sys.stdin", io.StringIO(json.dumps({"findings": [finding("HIGH")]}))), \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(), 0)
+
+    def test_independent_processes_share_history_and_suppress_concurrent_duplicates(self):
+        script = """
+import socket, sys, time
+from pathlib import Path
+from mention_info import cli
+
+def deny(*args, **kwargs):
+    raise AssertionError('外部通信禁止')
+socket.socket = deny
+
+def post(url, message):
+    with Path(sys.argv[1]).open('a') as log:
+        log.write('posted\\n')
+    time.sleep(0.15)  # 別プロセスが送信・保存の区間に重なるようにする
+cli.post_to_slack = post
+raise SystemExit(cli.main())
+"""
+        log = Path(self.temp.name) / "deliveries.txt"
+        env = {**os.environ, "PYTHONPATH": str(Path(cli.__file__).resolve().parents[1]),
+               "SLACK_WEBHOOK_URL": "https://example.invalid/test"}
+        payload = json.dumps({"findings": [finding("HIGH")]})
+        processes = []
+        try:
+            for _ in range(2):
+                process = subprocess.Popen([sys.executable, "-c", script, str(log)],
+                                           stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                           stderr=subprocess.PIPE, text=True, env=env,
+                                           cwd=self.temp.name)
+                processes.append(process)
+                process.stdin.write(payload)
+                process.stdin.close()
+                process.stdin = None
+            outputs = []
+            for process in processes:
+                out, err = process.communicate(timeout=10)
+                self.assertEqual(process.returncode, 0, err)
+                outputs.append(out)
+            self.assertEqual(log.read_text().splitlines(), ["posted"])
+            self.assertEqual(sum("Slackに1件" in out for out in outputs), 1)
+            self.assertEqual(sum("すべて投稿済み" in out for out in outputs), 1)
+        finally:
+            for process in processes:
+                if process.poll() is None:
+                    process.kill()
+                process.communicate()
+
+    def test_history_default_is_independent_of_cwd_and_source_checkout(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(Path, "home", return_value=Path(self.temp.name)):
+            self.assertEqual(history_path(), Path(self.temp.name) / ".local/state/mention-info/posted-articles.json")
+        with patch.dict(os.environ, {"XDG_STATE_HOME": self.temp.name}, clear=True):
+            self.assertEqual(history_path(), Path(self.temp.name) / "mention-info/posted-articles.json")
 
     def test_generic_notification_remains_compatible(self):
         code, out, err, post, audio = self.run_cli(

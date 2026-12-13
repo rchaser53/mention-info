@@ -34,6 +34,37 @@ export SLACK_WEBHOOK_URL="https://hooks.slack.com/services/..."
 
 このリポジトリの`TASK_PROMPT.md`は、製作者・メンテナーのアカウントや公開認証情報の侵害などで、既存の正規パッケージが攻撃者に奪取され、悪意あるバージョンが配布された事案だけを調査します。新規の悪意あるパッケージや、乗っ取りを伴わないマルウェア混入などは対象外です。調査結果はLOWからCRITICALまですべて`findings`配列でCLIへ渡します。CLIがHIGH/CRITICALだけを通知し、`here`メンションします。MEDIUM以下のみ・該当なしでも同じ形式を渡し、通知不要の判断はCLIで行います。
 
+## サプライチェーン通知の重複防止
+
+`findings`形式では、Slackへの送信に成功したHIGH／CRITICALの記事をJSONへ記録します。同じ記事URLを次回以降のレポートに含めても、投稿済みの記事はSlack本文・通知件数・音声から除外されます。すべて投稿済みならWebhook設定や外部通信は不要で、正常終了します。LOW／MEDIUMは履歴に登録されないため、未投稿の記事が後でHIGH以上になった場合は通知できます。汎用の`notify`形式はこの履歴を使いません。
+
+履歴の既定保存先は`~/.local/state/mention-info/posted-articles.json`です。`XDG_STATE_HOME`を設定している場合は、その配下の`mention-info/posted-articles.json`になります。作業ディレクトリや一時的なソース展開先が変わっても、同じユーザー・保存先なら履歴を共有します。必要に応じて`MENTION_INFO_HISTORY_PATH`で保存先を指定できます。スケジュールでは、各実行から読み書きできる同じ絶対パスを使ってください。
+
+```sh
+export MENTION_INFO_HISTORY_PATH="/absolute/path/to/posted-articles.json"
+mention-info-notify < report.json
+```
+
+履歴は次の形式で、URLをキーとして保存します。タイトルや重要度が変更されても再投稿しません。URLの`#fragment`は除き、クエリ文字列は記事の識別に必要な場合があるため保持します。別URLで同じ事案を取り上げた記事や、コミットSHAの異なるソースURLは別記事として扱うので、調査結果には可能な限り同じ安定した一次情報URLを使ってください。
+
+```json
+{
+  "schema_version": 1,
+  "articles": {
+    "https://example.com/advisory": {
+      "url": "https://example.com/advisory",
+      "title": "確認済み事案の日本語タイトル",
+      "severity": "HIGH",
+      "posted_at": "2026-01-01T12:00:00+00:00"
+    }
+  }
+}
+```
+
+同一レポート内の重複もまとめ、macOS／Linuxのファイルロックで、履歴の読み込みから送信・保存までの同時実行を排他します。履歴は一時ファイルを経由して置換します。壊れた履歴を空として扱わず、保存先に書けない場合も送信前にエラー終了します。履歴と隣の`.lock`ファイルは実行間で保持してください。履歴を削除・変更すると再通知される可能性があります。
+
+送信失敗や音声生成失敗は投稿済みにしません。ただし、Slackの受付後に応答が失われた場合や、送信成功直後にプロセスが停止・履歴保存に失敗した場合は、SlackとローカルJSONを同時に確定できないため重複の可能性が残ります。その場合は自動的に再実行せず、Slackの投稿と履歴を照合してください。導入前の投稿は自動では取り込まれず、新しい実装で送信成功した記事から記録します。Webhook URLは履歴に保存しません。
+
 ## USD/JPY急変監視のサンプル
 
 [`tasks/usdjpy/TASK_PROMPT.md`](tasks/usdjpy/TASK_PROMPT.md)に、価格の参照時間と急変しきい値を変更できる監視プロンプトを置いています。[`tasks/usdjpy/CODEX_SCHEDULE.md`](tasks/usdjpy/CODEX_SCHEDULE.md)を使い、Codexスケジュールを平日毎正時に設定します。既定の急変しきい値は0.30%で、超えた場合だけ`here`メンション付きSlack通知を出します。
