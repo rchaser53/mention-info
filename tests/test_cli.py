@@ -54,7 +54,7 @@ class NotificationPolicyTests(unittest.TestCase):
                 post.assert_not_called()
                 audio.assert_not_called()
 
-    def test_each_notifiable_severity_sends_with_here(self):
+    def test_only_critical_sends_with_here(self):
         for level in ("HIGH", "CRITICAL"):
             with self.subTest(level=level):
                 code, out, err, post, audio = self.run_cli(
@@ -62,7 +62,7 @@ class NotificationPolicyTests(unittest.TestCase):
                 self.assertEqual(code, 0)
                 self.assertIn("Slackに1件", out)
                 self.assertEqual(err, "")
-                self.assertIn("<!here>", post.call_args.args[1])
+                self.assertEqual(post.call_args.args[1].count("<!here>"), int(level == "CRITICAL"))
                 self.assertIn(f"事案{level}", post.call_args.args[1])
                 audio.assert_not_called()
 
@@ -141,6 +141,19 @@ class NotificationPolicyTests(unittest.TestCase):
         self.assertEqual(set(json.loads(self.history.read_text())["articles"]), {
             finding("HIGH")["url"], finding("CRITICAL")["url"],
         })
+
+    def test_posted_critical_does_not_add_here_to_new_high(self):
+        self.assertEqual(self.run_cli({"findings": [finding("CRITICAL")]}, webhook=True)[0], 0)
+        code, out, err, post, _ = self.run_cli({
+            "findings": [finding("CRITICAL"), finding("HIGH")],
+        }, webhook=True)
+        self.assertEqual(code, 0)
+        self.assertIn("Slackに1件", out)
+        self.assertEqual(err, "")
+        message = post.call_args.args[1]
+        self.assertIn("事案HIGH", message)
+        self.assertNotIn("事案CRITICAL", message)
+        self.assertNotIn("<!here>", message)
 
     def test_duplicate_urls_and_fragments_in_one_report_are_sent_once(self):
         article = finding("HIGH")

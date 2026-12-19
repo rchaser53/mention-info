@@ -79,7 +79,9 @@ def format_message(report: dict[str, Any]) -> str:
     if not findings:
         return ""
 
-    lines = [":rotating_light: *サプライチェーン攻撃の調査結果*", "<!here>"]
+    lines = [":rotating_light: *サプライチェーン攻撃の調査結果*"]
+    if any(finding["severity"] == "CRITICAL" for finding in findings):
+        lines.append("<!here>")
     start, end = report.get("window_start"), report.get("window_end")
     if start or end:
         lines.append(f"対象期間: {start or '不明'} ～ {end or '不明'}")
