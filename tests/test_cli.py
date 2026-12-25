@@ -54,7 +54,7 @@ class NotificationPolicyTests(unittest.TestCase):
                 post.assert_not_called()
                 audio.assert_not_called()
 
-    def test_only_critical_sends_with_here(self):
+    def test_high_and_critical_send_with_here(self):
         for level in ("HIGH", "CRITICAL"):
             with self.subTest(level=level):
                 code, out, err, post, audio = self.run_cli(
@@ -62,9 +62,35 @@ class NotificationPolicyTests(unittest.TestCase):
                 self.assertEqual(code, 0)
                 self.assertIn("Slackに1件", out)
                 self.assertEqual(err, "")
-                self.assertEqual(post.call_args.args[1].count("<!here>"), int(level == "CRITICAL"))
+                self.assertEqual(post.call_args.args[1].count("<!here>"), 1)
                 self.assertIn(f"事案{level}", post.call_args.args[1])
                 audio.assert_not_called()
+
+    def test_format_message_mentions_only_notifiable_reports(self):
+        cases = (
+            ([], False),
+            (["LOW"], False),
+            (["MEDIUM"], False),
+            (["LOW", "MEDIUM"], False),
+            (["HIGH"], True),
+            (["CRITICAL"], True),
+            (["LOW", "MEDIUM", "HIGH"], True),
+            (["HIGH", "CRITICAL"], True),
+            (list(cli.SEVERITIES), True),
+        )
+        for levels, should_notify in cases:
+            with self.subTest(levels=levels):
+                report = cli.validate_report({"findings": [finding(s) for s in levels]})
+                message = cli.format_message(report)
+                if not should_notify:
+                    self.assertEqual(message, "")
+                    continue
+                self.assertEqual(message.count("<!here>"), 1)
+                for level in cli.SEVERITIES:
+                    if level in levels and level in ("HIGH", "CRITICAL"):
+                        self.assertIn(f"事案{level}", message)
+                    else:
+                        self.assertNotIn(f"事案{level}", message)
 
     def test_mixed_report_excludes_lower_severities_from_text_audio_and_count(self):
         code, out, err, post, audio = self.run_cli({
@@ -142,7 +168,7 @@ class NotificationPolicyTests(unittest.TestCase):
             finding("HIGH")["url"], finding("CRITICAL")["url"],
         })
 
-    def test_posted_critical_does_not_add_here_to_new_high(self):
+    def test_new_high_has_here_after_posted_critical_is_excluded(self):
         self.assertEqual(self.run_cli({"findings": [finding("CRITICAL")]}, webhook=True)[0], 0)
         code, out, err, post, _ = self.run_cli({
             "findings": [finding("CRITICAL"), finding("HIGH")],
@@ -153,7 +179,7 @@ class NotificationPolicyTests(unittest.TestCase):
         message = post.call_args.args[1]
         self.assertIn("事案HIGH", message)
         self.assertNotIn("事案CRITICAL", message)
-        self.assertNotIn("<!here>", message)
+        self.assertEqual(message.count("<!here>"), 1)
 
     def test_duplicate_urls_and_fragments_in_one_report_are_sent_once(self):
         article = finding("HIGH")
