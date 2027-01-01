@@ -35,6 +35,21 @@ HIGHまたはCRITICALにするには、パッケージレジストリなど信�
 
 ## ランナーへの出力
 
+### 言語別上位100の参考情報
+
+各事案の一次情報から影響を受けたパッケージを特定し、`packages`配列に`ecosystem`とバージョンを除いた正式な`name`を列挙してください。対象の名前はnpmのスコープ、Mavenの`groupId:artifactId`、Goのモジュールパスまで含めます。同一事案で複数ある場合は全件を記載します。名前やエコシステムが確認できない事案は`packages: []`とし、タイトル・類似名から推測しません。
+
+対象はnpm（JavaScript/TypeScript）、PyPI（Python）、Maven（Java）、NuGet（C#）、Go、crates.io（Rust）、Packagist（PHP）、RubyGems（Ruby）です。上位100一覧は`src/mention_info/data/top_libraries.json`を人が手動で更新します。定期調査では更新せず、同梱一覧だけで照合します。基準はecosyste.msの公開依存リポジトリ数であり、利用率の百分率や週のダウンロード数ではありません。既存の重要度・週10,000ダウンロード条件を、この順位で代用しません。
+
+全重要度のJSONを作成した後、`mention-info-enrich-report`を使って`library_popularity`を付加し、付加後のJSONを保存してください。入力に該当フラグや順位を手書きする必要はありません。`top100`、`outside_top100`、`unknown`を区別し、各パッケージの順位・指標値・取得日時・出典URLも記録します。実行サマリーには該当事案と判定不能の有無を参考情報として記載します。詳しくは[`docs/top-libraries.md`](docs/top-libraries.md)を参照してください。
+
+```sh
+mention-info-enrich-report < work/report.raw.json > outputs/report.json.tmp &&
+  mv outputs/report.json.tmp outputs/report.json
+```
+
+変換が失敗した場合は不完全なJSONを通知CLIに渡さず、原因を記録してください。成功した保存JSONは従来どおり一時ファイル経由で無加工のまま通知CLIへ渡します。Codex側で順位や重要度に応じた事前抽出をしません。
+
 全重要度の調査結果を次の形式で保存し、そのままCLIへ渡してください。MEDIUM以下のみ・該当なしでもCLIを実行します。各事案の`summary`には内容・影響・重要度の根拠を日本語で記載してください。
 
 ```json
@@ -49,7 +64,10 @@ HIGHまたはCRITICALにするには、パッケージレジストリなど信�
       "url": "https://example.com/advisory",
       "published_at": "2026-01-01T12:00:00Z",
       "source": "一次情報の発信元",
-      "summary": "内容・影響・重要度の根拠"
+      "summary": "内容・影響・重要度の根拠",
+      "packages": [
+        {"ecosystem": "PyPI", "name": "example-package"}
+      ]
     }
   ]
 }

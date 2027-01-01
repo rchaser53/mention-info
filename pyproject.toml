@@ -12,6 +12,10 @@ dependencies = []
 [project.scripts]
 mention-info-notify = "mention_info.cli:main"
 mention-info-screen-cup-handle = "mention_info.cup_handle:main"
+mention-info-enrich-report = "mention_info.popularity:enrich_main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+mention_info = ["data/*.json"]

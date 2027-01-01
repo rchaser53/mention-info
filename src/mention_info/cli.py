@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from mention_info.history import article_key, history_path, locked_history, save_history
+from mention_info.popularity import assess_packages, format_popularity
 
 SEVERITIES = ("LOW", "MEDIUM", "HIGH", "CRITICAL")
 NOTIFICATION_SEVERITIES = frozenset(("HIGH", "CRITICAL"))
@@ -24,7 +25,7 @@ def validate_report(report: Any) -> dict[str, Any]:
     if not isinstance(report, dict) or not isinstance(report.get("findings"), list):
         raise ValueError("入力は findings 配列を含むJSONオブジェクトにしてください")
 
-    normalized: list[dict[str, str]] = []
+    normalized: list[dict[str, Any]] = []
     for index, item in enumerate(report["findings"], start=1):
         if not isinstance(item, dict):
             raise ValueError(f"finding {index} はオブジェクトで指定してください")
@@ -38,6 +39,7 @@ def validate_report(report: Any) -> dict[str, Any]:
         summary = _optional_text(item.get("summary"))
         if severity != "LOW" and not summary:
             raise ValueError(f"finding {index} は MEDIUM 以上のため summary が必要です")
+        packages, popularity = assess_packages(item.get("packages", []))
         normalized.append({
             "title": title,
             "severity": severity,
@@ -45,6 +47,8 @@ def validate_report(report: Any) -> dict[str, Any]:
             "summary": summary,
             "published_at": _optional_text(item.get("published_at")),
             "source": _optional_text(item.get("source")),
+            "packages": packages,
+            "library_popularity": popularity,
         })
 
     audio = report.get("audio", False)
@@ -70,7 +74,7 @@ def _optional_text(value: Any) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
-def notification_findings(report: dict[str, Any]) -> list[dict[str, str]]:
+def notification_findings(report: dict[str, Any]) -> list[dict[str, Any]]:
     return [item for item in report["findings"] if item["severity"] in NOTIFICATION_SEVERITIES]
 
 
@@ -95,6 +99,7 @@ def format_message(report: dict[str, Any]) -> str:
                 labels.append(f"情報源: {finding['source']}")
             lines.append(" · ".join(labels))
         lines.append(f"要約: {finding['summary']}")
+        lines.append(f"上位100照合: {format_popularity(finding.get('library_popularity'))}")
     return "\n".join(lines)
 
 
