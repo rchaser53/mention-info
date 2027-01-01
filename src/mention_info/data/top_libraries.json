@@ -1,0 +1,4071 @@
+{
+  "schema_version": 1,
+  "snapshot_at": "2027-01-01T00:39:38+00:00",
+  "metric": "dependent_repos_count",
+  "metric_label": "公開依存リポジトリ数",
+  "scope": "ecosyste.msの収集範囲における採用数。利用率の百分率・全世界の利用数・直近ダウンロード数ではない。snapshot_atは取得日時で、提供元の集計基準日時ではない。",
+  "source": "ecosyste.ms Packages",
+  "source_url": "https://packages.ecosyste.ms/",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution_url": "https://github.com/ecosyste-ms/packages#license",
+  "tie_policy": "同数は取得時のAPI掲載順で順位を固定する。",
+  "ecosystems": {
+    "npm": {
+      "language": "JavaScript/TypeScript",
+      "registry": "npmjs.org",
+      "source_url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100",
+      "packages": [
+        {
+          "rank": 1,
+          "name": "debug",
+          "value": 23274063
+        },
+        {
+          "rank": 2,
+          "name": "ms",
+          "value": 23148277
+        },
+        {
+          "rank": 3,
+          "name": "semver",
+          "value": 22156123
+        },
+        {
+          "rank": 4,
+          "name": "minimatch",
+          "value": 21585294
+        },
+        {
+          "rank": 5,
+          "name": "balanced-match",
+          "value": 21538724
+        },
+        {
+          "rank": 6,
+          "name": "brace-expansion",
+          "value": 21535989
+        },
+        {
+          "rank": 7,
+          "name": "supports-color",
+          "value": 21031298
+        },
+        {
+          "rank": 8,
+          "name": "ansi-styles",
+          "value": 20954259
+        },
+        {
+          "rank": 9,
+          "name": "fsevents",
+          "value": 20862590
+        },
+        {
+          "rank": 10,
+          "name": "function-bind",
+          "value": 20808949
+        },
+        {
+          "rank": 11,
+          "name": "color-name",
+          "value": 20763757
+        },
+        {
+          "rank": 12,
+          "name": "has-flag",
+          "value": 20740048
+        },
+        {
+          "rank": 13,
+          "name": "color-convert",
+          "value": 20707989
+        },
+        {
+          "rank": 14,
+          "name": "is-glob",
+          "value": 20671448
+        },
+        {
+          "rank": 15,
+          "name": "is-extglob",
+          "value": 20669290
+        },
+        {
+          "rank": 16,
+          "name": "concat-map",
+          "value": 20543313
+        },
+        {
+          "rank": 17,
+          "name": "glob-parent",
+          "value": 20515691
+        },
+        {
+          "rank": 18,
+          "name": "chalk",
+          "value": 20460003
+        },
+        {
+          "rank": 19,
+          "name": "inherits",
+          "value": 20320473
+        },
+        {
+          "rank": 20,
+          "name": "lru-cache",
+          "value": 19765403
+        },
+        {
+          "rank": 21,
+          "name": "which",
+          "value": 19643433
+        },
+        {
+          "rank": 22,
+          "name": "fill-range",
+          "value": 19628487
+        },
+        {
+          "rank": 23,
+          "name": "is-number",
+          "value": 19625447
+        },
+        {
+          "rank": 24,
+          "name": "braces",
+          "value": 19620481
+        },
+        {
+          "rank": 25,
+          "name": "isexe",
+          "value": 19580596
+        },
+        {
+          "rank": 26,
+          "name": "escape-string-regexp",
+          "value": 19542548
+        },
+        {
+          "rank": 27,
+          "name": "object-assign",
+          "value": 19459067
+        },
+        {
+          "rank": 28,
+          "name": "to-regex-range",
+          "value": 19282397
+        },
+        {
+          "rank": 29,
+          "name": "cross-spawn",
+          "value": 19249317
+        },
+        {
+          "rank": 30,
+          "name": "punycode",
+          "value": 19198946
+        },
+        {
+          "rank": 31,
+          "name": "ansi-regex",
+          "value": 19145407
+        },
+        {
+          "rank": 32,
+          "name": "strip-ansi",
+          "value": 19065175
+        },
+        {
+          "rank": 33,
+          "name": "shebang-regex",
+          "value": 18978527
+        },
+        {
+          "rank": 34,
+          "name": "shebang-command",
+          "value": 18956313
+        },
+        {
+          "rank": 35,
+          "name": "path-key",
+          "value": 18904705
+        },
+        {
+          "rank": 36,
+          "name": "js-tokens",
+          "value": 18891429
+        },
+        {
+          "rank": 37,
+          "name": "yallist",
+          "value": 18890559
+        },
+        {
+          "rank": 38,
+          "name": "postcss",
+          "value": 18639013
+        },
+        {
+          "rank": 39,
+          "name": "glob",
+          "value": 18638644
+        },
+        {
+          "rank": 40,
+          "name": "picomatch",
+          "value": 18576256
+        },
+        {
+          "rank": 41,
+          "name": "mime-db",
+          "value": 18542724
+        },
+        {
+          "rank": 42,
+          "name": "acorn",
+          "value": 18534501
+        },
+        {
+          "rank": 43,
+          "name": "mime-types",
+          "value": 18504482
+        },
+        {
+          "rank": 44,
+          "name": "path-exists",
+          "value": 18423231
+        },
+        {
+          "rank": 45,
+          "name": "find-up",
+          "value": 18410008
+        },
+        {
+          "rank": 46,
+          "name": "has-symbols",
+          "value": 18295546
+        },
+        {
+          "rank": 47,
+          "name": "safe-buffer",
+          "value": 18252172
+        },
+        {
+          "rank": 48,
+          "name": "p-limit",
+          "value": 18246983
+        },
+        {
+          "rank": 49,
+          "name": "resolve",
+          "value": 18240169
+        },
+        {
+          "rank": 50,
+          "name": "once",
+          "value": 18206314
+        },
+        {
+          "rank": 51,
+          "name": "wrappy",
+          "value": 18199671
+        },
+        {
+          "rank": 52,
+          "name": "fast-deep-equal",
+          "value": 18196422
+        },
+        {
+          "rank": 53,
+          "name": "path-parse",
+          "value": 18141692
+        },
+        {
+          "rank": 54,
+          "name": "caniuse-lite",
+          "value": 18112826
+        },
+        {
+          "rank": 55,
+          "name": "ajv",
+          "value": 18052549
+        },
+        {
+          "rank": 56,
+          "name": "locate-path",
+          "value": 18030085
+        },
+        {
+          "rank": 57,
+          "name": "p-locate",
+          "value": 18029677
+        },
+        {
+          "rank": 58,
+          "name": "normalize-path",
+          "value": 17985003
+        },
+        {
+          "rank": 59,
+          "name": "resolve-from",
+          "value": 17971573
+        },
+        {
+          "rank": 60,
+          "name": "globals",
+          "value": 17944857
+        },
+        {
+          "rank": 61,
+          "name": "@types/node",
+          "value": 17872420
+        },
+        {
+          "rank": 62,
+          "name": "json-schema-traverse",
+          "value": 17866539
+        },
+        {
+          "rank": 63,
+          "name": "argparse",
+          "value": 17818560
+        },
+        {
+          "rank": 64,
+          "name": "js-yaml",
+          "value": 17805272
+        },
+        {
+          "rank": 65,
+          "name": "anymatch",
+          "value": 17784870
+        },
+        {
+          "rank": 66,
+          "name": "json5",
+          "value": 17768841
+        },
+        {
+          "rank": 67,
+          "name": "imurmurhash",
+          "value": 17756618
+        },
+        {
+          "rank": 68,
+          "name": "graceful-fs",
+          "value": 17724627
+        },
+        {
+          "rank": 69,
+          "name": "fast-json-stable-stringify",
+          "value": 17672039
+        },
+        {
+          "rank": 70,
+          "name": "micromatch",
+          "value": 17628654
+        },
+        {
+          "rank": 71,
+          "name": "esutils",
+          "value": 17590568
+        },
+        {
+          "rank": 72,
+          "name": "util-deprecate",
+          "value": 17563052
+        },
+        {
+          "rank": 73,
+          "name": "string-width",
+          "value": 17509388
+        },
+        {
+          "rank": 74,
+          "name": "is-fullwidth-code-point",
+          "value": 17406940
+        },
+        {
+          "rank": 75,
+          "name": "estraverse",
+          "value": 17151127
+        },
+        {
+          "rank": 76,
+          "name": "browserslist",
+          "value": 17123823
+        },
+        {
+          "rank": 77,
+          "name": "chokidar",
+          "value": 17092553
+        },
+        {
+          "rank": 78,
+          "name": "readdirp",
+          "value": 17061730
+        },
+        {
+          "rank": 79,
+          "name": "electron-to-chromium",
+          "value": 17061302
+        },
+        {
+          "rank": 80,
+          "name": "uri-js",
+          "value": 17022693
+        },
+        {
+          "rank": 81,
+          "name": "strip-json-comments",
+          "value": 16996118
+        },
+        {
+          "rank": 82,
+          "name": "emoji-regex",
+          "value": 16914934
+        },
+        {
+          "rank": 83,
+          "name": "iconv-lite",
+          "value": 16906352
+        },
+        {
+          "rank": 84,
+          "name": "signal-exit",
+          "value": 16904008
+        },
+        {
+          "rank": 85,
+          "name": "minimist",
+          "value": 16868475
+        },
+        {
+          "rank": 86,
+          "name": "isarray",
+          "value": 16789522
+        },
+        {
+          "rank": 87,
+          "name": "inflight",
+          "value": 16786746
+        },
+        {
+          "rank": 88,
+          "name": "callsites",
+          "value": 16781880
+        },
+        {
+          "rank": 89,
+          "name": "path-is-absolute",
+          "value": 16779044
+        },
+        {
+          "rank": 90,
+          "name": "fs.realpath",
+          "value": 16749472
+        },
+        {
+          "rank": 91,
+          "name": "safer-buffer",
+          "value": 16681139
+        },
+        {
+          "rank": 92,
+          "name": "tslib",
+          "value": 16672292
+        },
+        {
+          "rank": 93,
+          "name": "binary-extensions",
+          "value": 16550192
+        },
+        {
+          "rank": 94,
+          "name": "is-binary-path",
+          "value": 16505809
+        },
+        {
+          "rank": 95,
+          "name": "ignore",
+          "value": 16485214
+        },
+        {
+          "rank": 96,
+          "name": "commander",
+          "value": 16468430
+        },
+        {
+          "rank": 97,
+          "name": "esrecurse",
+          "value": 16405817
+        },
+        {
+          "rank": 98,
+          "name": "rimraf",
+          "value": 16381622
+        },
+        {
+          "rank": 99,
+          "name": "node-releases",
+          "value": 16338476
+        },
+        {
+          "rank": 100,
+          "name": "convert-source-map",
+          "value": 16278224
+        }
+      ]
+    },
+    "PyPI": {
+      "language": "Python",
+      "registry": "pypi.org",
+      "source_url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100",
+      "packages": [
+        {
+          "rank": 1,
+          "name": "requests",
+          "value": 2452806
+        },
+        {
+          "rank": 2,
+          "name": "numpy",
+          "value": 2446053
+        },
+        {
+          "rank": 3,
+          "name": "pandas",
+          "value": 1927089
+        },
+        {
+          "rank": 4,
+          "name": "six",
+          "value": 1436059
+        },
+        {
+          "rank": 5,
+          "name": "python-dotenv",
+          "value": 1431223
+        },
+        {
+          "rank": 6,
+          "name": "idna",
+          "value": 1402584
+        },
+        {
+          "rank": 7,
+          "name": "certifi",
+          "value": 1372284
+        },
+        {
+          "rank": 8,
+          "name": "urllib3",
+          "value": 1315352
+        },
+        {
+          "rank": 9,
+          "name": "click",
+          "value": 1243901
+        },
+        {
+          "rank": 10,
+          "name": "matplotlib",
+          "value": 1213454
+        },
+        {
+          "rank": 11,
+          "name": "pytest",
+          "value": 1181426
+        },
+        {
+          "rank": 12,
+          "name": "pytz",
+          "value": 1163362
+        },
+        {
+          "rank": 13,
+          "name": "packaging",
+          "value": 1129700
+        },
+        {
+          "rank": 14,
+          "name": "python-dateutil",
+          "value": 1113315
+        },
+        {
+          "rank": 15,
+          "name": "uvicorn",
+          "value": 1015751
+        },
+        {
+          "rank": 16,
+          "name": "pydantic",
+          "value": 1005529
+        },
+        {
+          "rank": 17,
+          "name": "fastapi",
+          "value": 985098
+        },
+        {
+          "rank": 18,
+          "name": "scikit-learn",
+          "value": 953146
+        },
+        {
+          "rank": 19,
+          "name": "colorama",
+          "value": 927622
+        },
+        {
+          "rank": 20,
+          "name": "scipy",
+          "value": 898456
+        },
+        {
+          "rank": 21,
+          "name": "charset-normalizer",
+          "value": 878991
+        },
+        {
+          "rank": 22,
+          "name": "gunicorn",
+          "value": 798900
+        },
+        {
+          "rank": 23,
+          "name": "tqdm",
+          "value": 790908
+        },
+        {
+          "rank": 24,
+          "name": "streamlit",
+          "value": 779303
+        },
+        {
+          "rank": 25,
+          "name": "attrs",
+          "value": 774158
+        },
+        {
+          "rank": 26,
+          "name": "pillow",
+          "value": 738255
+        },
+        {
+          "rank": 27,
+          "name": "httpx",
+          "value": 711788
+        },
+        {
+          "rank": 28,
+          "name": "typing-extensions",
+          "value": 682049
+        },
+        {
+          "rank": 29,
+          "name": "pyparsing",
+          "value": 658140
+        },
+        {
+          "rank": 30,
+          "name": "torch",
+          "value": 644773
+        },
+        {
+          "rank": 31,
+          "name": "itsdangerous",
+          "value": 638668
+        },
+        {
+          "rank": 32,
+          "name": "pyyaml",
+          "value": 637376
+        },
+        {
+          "rank": 33,
+          "name": "tzdata",
+          "value": 623584
+        },
+        {
+          "rank": 34,
+          "name": "beautifulsoup4",
+          "value": 615191
+        },
+        {
+          "rank": 35,
+          "name": "cffi",
+          "value": 615018
+        },
+        {
+          "rank": 36,
+          "name": "pycparser",
+          "value": 605776
+        },
+        {
+          "rank": 37,
+          "name": "h11",
+          "value": 572165
+        },
+        {
+          "rank": 38,
+          "name": "anyio",
+          "value": 552776
+        },
+        {
+          "rank": 39,
+          "name": "flask",
+          "value": 541725
+        },
+        {
+          "rank": 40,
+          "name": "jinja2",
+          "value": 540301
+        },
+        {
+          "rank": 41,
+          "name": "sqlparse",
+          "value": 527809
+        },
+        {
+          "rank": 42,
+          "name": "cryptography",
+          "value": 524338
+        },
+        {
+          "rank": 43,
+          "name": "protobuf",
+          "value": 516209
+        },
+        {
+          "rank": 44,
+          "name": "pluggy",
+          "value": 503722
+        },
+        {
+          "rank": 45,
+          "name": "joblib",
+          "value": 488475
+        },
+        {
+          "rank": 46,
+          "name": "sniffio",
+          "value": 483282
+        },
+        {
+          "rank": 47,
+          "name": "asgiref",
+          "value": 478110
+        },
+        {
+          "rank": 48,
+          "name": "psycopg2-binary",
+          "value": 461885
+        },
+        {
+          "rank": 49,
+          "name": "annotated-types",
+          "value": 460827
+        },
+        {
+          "rank": 50,
+          "name": "python-multipart",
+          "value": 459492
+        },
+        {
+          "rank": 51,
+          "name": "setuptools",
+          "value": 459284
+        },
+        {
+          "rank": 52,
+          "name": "jsonschema",
+          "value": 458625
+        },
+        {
+          "rank": 53,
+          "name": "psutil",
+          "value": 456225
+        },
+        {
+          "rank": 54,
+          "name": "markupsafe",
+          "value": 454550
+        },
+        {
+          "rank": 55,
+          "name": "aiohttp",
+          "value": 443851
+        },
+        {
+          "rank": 56,
+          "name": "seaborn",
+          "value": 443119
+        },
+        {
+          "rank": 57,
+          "name": "openai",
+          "value": 442555
+        },
+        {
+          "rank": 58,
+          "name": "pygments",
+          "value": 436500
+        },
+        {
+          "rank": 59,
+          "name": "platformdirs",
+          "value": 434855
+        },
+        {
+          "rank": 60,
+          "name": "chardet",
+          "value": 431984
+        },
+        {
+          "rank": 61,
+          "name": "iniconfig",
+          "value": 423061
+        },
+        {
+          "rank": 62,
+          "name": "wcwidth",
+          "value": 420280
+        },
+        {
+          "rank": 63,
+          "name": "zipp",
+          "value": 419640
+        },
+        {
+          "rank": 64,
+          "name": "sqlalchemy",
+          "value": 416505
+        },
+        {
+          "rank": 65,
+          "name": "httpcore",
+          "value": 415706
+        },
+        {
+          "rank": 66,
+          "name": "rich",
+          "value": 397988
+        },
+        {
+          "rank": 67,
+          "name": "ipython",
+          "value": 395599
+        },
+        {
+          "rank": 68,
+          "name": "filelock",
+          "value": 393822
+        },
+        {
+          "rank": 69,
+          "name": "starlette",
+          "value": 384165
+        },
+        {
+          "rank": 70,
+          "name": "decorator",
+          "value": 381449
+        },
+        {
+          "rank": 71,
+          "name": "cycler",
+          "value": 373163
+        },
+        {
+          "rank": 72,
+          "name": "tornado",
+          "value": 372948
+        },
+        {
+          "rank": 73,
+          "name": "opencv-python",
+          "value": 372000
+        },
+        {
+          "rank": 74,
+          "name": "greenlet",
+          "value": 368435
+        },
+        {
+          "rank": 75,
+          "name": "flake8",
+          "value": 358830
+        },
+        {
+          "rank": 76,
+          "name": "lxml",
+          "value": 358753
+        },
+        {
+          "rank": 77,
+          "name": "importlib-metadata",
+          "value": 358331
+        },
+        {
+          "rank": 78,
+          "name": "kiwisolver",
+          "value": 356892
+        },
+        {
+          "rank": 79,
+          "name": "blinker",
+          "value": 354956
+        },
+        {
+          "rank": 80,
+          "name": "djangorestframework",
+          "value": 354900
+        },
+        {
+          "rank": 81,
+          "name": "transformers",
+          "value": 352301
+        },
+        {
+          "rank": 82,
+          "name": "black",
+          "value": 344402
+        },
+        {
+          "rank": 83,
+          "name": "websockets",
+          "value": 341086
+        },
+        {
+          "rank": 84,
+          "name": "pyasn1",
+          "value": 324182
+        },
+        {
+          "rank": 85,
+          "name": "soupsieve",
+          "value": 323585
+        },
+        {
+          "rank": 86,
+          "name": "openpyxl",
+          "value": 323265
+        },
+        {
+          "rank": 87,
+          "name": "traitlets",
+          "value": 321639
+        },
+        {
+          "rank": 88,
+          "name": "regex",
+          "value": 319419
+        },
+        {
+          "rank": 89,
+          "name": "markdown-it-py",
+          "value": 319112
+        },
+        {
+          "rank": 90,
+          "name": "coverage",
+          "value": 315602
+        },
+        {
+          "rank": 91,
+          "name": "networkx",
+          "value": 315470
+        },
+        {
+          "rank": 92,
+          "name": "cachetools",
+          "value": 315183
+        },
+        {
+          "rank": 93,
+          "name": "wrapt",
+          "value": 314686
+        },
+        {
+          "rank": 94,
+          "name": "mdurl",
+          "value": 313606
+        },
+        {
+          "rank": 95,
+          "name": "plotly",
+          "value": 313579
+        },
+        {
+          "rank": 96,
+          "name": "tomli",
+          "value": 308580
+        },
+        {
+          "rank": 97,
+          "name": "jedi",
+          "value": 307310
+        },
+        {
+          "rank": 98,
+          "name": "toml",
+          "value": 307298
+        },
+        {
+          "rank": 99,
+          "name": "psycopg2",
+          "value": 306739
+        },
+        {
+          "rank": 100,
+          "name": "parso",
+          "value": 306393
+        }
+      ]
+    },
+    "Maven": {
+      "language": "Java",
+      "registry": "repo1.maven.org",
+      "source_url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100",
+      "packages": [
+        {
+          "rank": 1,
+          "name": "junit:junit",
+          "value": 2898271
+        },
+        {
+          "rank": 2,
+          "name": "org.springframework.boot:spring-boot-starter-test",
+          "value": 2548637
+        },
+        {
+          "rank": 3,
+          "name": "org.springframework.boot:spring-boot-starter-web",
+          "value": 2486824
+        },
+        {
+          "rank": 4,
+          "name": "org.projectlombok:lombok",
+          "value": 1680103
+        },
+        {
+          "rank": 5,
+          "name": "org.springframework.boot:spring-boot-starter-data-jpa",
+          "value": 1609049
+        },
+        {
+          "rank": 6,
+          "name": "mysql:mysql-connector-java",
+          "value": 952747
+        },
+        {
+          "rank": 7,
+          "name": "org.springframework.boot:spring-boot-devtools",
+          "value": 886975
+        },
+        {
+          "rank": 8,
+          "name": "com.h2database:h2",
+          "value": 697355
+        },
+        {
+          "rank": 9,
+          "name": "org.springframework.boot:spring-boot-starter-security",
+          "value": 690511
+        },
+        {
+          "rank": 10,
+          "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+          "value": 644958
+        },
+        {
+          "rank": 11,
+          "name": "org.postgresql:postgresql",
+          "value": 598692
+        },
+        {
+          "rank": 12,
+          "name": "org.springframework.boot:spring-boot-starter-validation",
+          "value": 575631
+        },
+        {
+          "rank": 13,
+          "name": "com.google.code.gson:gson",
+          "value": 530831
+        },
+        {
+          "rank": 14,
+          "name": "org.springframework.boot:spring-boot-starter-thymeleaf",
+          "value": 528506
+        },
+        {
+          "rank": 15,
+          "name": "com.mysql:mysql-connector-j",
+          "value": 481101
+        },
+        {
+          "rank": 16,
+          "name": "org.slf4j:slf4j-api",
+          "value": 463614
+        },
+        {
+          "rank": 17,
+          "name": "com.fasterxml.jackson.core:jackson-databind",
+          "value": 457290
+        },
+        {
+          "rank": 18,
+          "name": "org.springframework.boot:spring-boot-starter-actuator",
+          "value": 426620
+        },
+        {
+          "rank": 19,
+          "name": "org.springframework.security:spring-security-test",
+          "value": 420392
+        },
+        {
+          "rank": 20,
+          "name": "commons-io:commons-io",
+          "value": 374556
+        },
+        {
+          "rank": 21,
+          "name": "org.apache.commons:commons-lang3",
+          "value": 372469
+        },
+        {
+          "rank": 22,
+          "name": "org.junit.jupiter:junit-jupiter-api",
+          "value": 340552
+        },
+        {
+          "rank": 23,
+          "name": "org.junit.jupiter:junit-jupiter-engine",
+          "value": 338113
+        },
+        {
+          "rank": 24,
+          "name": "org.springframework:spring-context",
+          "value": 330751
+        },
+        {
+          "rank": 25,
+          "name": "org.springframework:spring-webmvc",
+          "value": 324822
+        },
+        {
+          "rank": 26,
+          "name": "com.google.guava:guava",
+          "value": 323033
+        },
+        {
+          "rank": 27,
+          "name": "javax.servlet:javax.servlet-api",
+          "value": 315690
+        },
+        {
+          "rank": 28,
+          "name": "org.springframework.boot:spring-boot-starter",
+          "value": 314602
+        },
+        {
+          "rank": 29,
+          "name": "log4j:log4j",
+          "value": 306963
+        },
+        {
+          "rank": 30,
+          "name": "org.mockito:mockito-core",
+          "value": 282190
+        },
+        {
+          "rank": 31,
+          "name": "com.squareup.retrofit2:retrofit",
+          "value": 270306
+        },
+        {
+          "rank": 32,
+          "name": "org.junit.jupiter:junit-jupiter",
+          "value": 269941
+        },
+        {
+          "rank": 33,
+          "name": "org.seleniumhq.selenium:selenium-java",
+          "value": 243775
+        },
+        {
+          "rank": 34,
+          "name": "com.squareup.retrofit2:converter-gson",
+          "value": 242089
+        },
+        {
+          "rank": 35,
+          "name": "org.testng:testng",
+          "value": 241244
+        },
+        {
+          "rank": 36,
+          "name": "ch.qos.logback:logback-classic",
+          "value": 239247
+        },
+        {
+          "rank": 37,
+          "name": "org.slf4j:slf4j-log4j12",
+          "value": 237671
+        },
+        {
+          "rank": 38,
+          "name": "javax.servlet:jstl",
+          "value": 236198
+        },
+        {
+          "rank": 39,
+          "name": "com.github.bumptech.glide:glide",
+          "value": 229020
+        },
+        {
+          "rank": 40,
+          "name": "org.springframework:spring-web",
+          "value": 219590
+        },
+        {
+          "rank": 41,
+          "name": "org.hibernate:hibernate-core",
+          "value": 219436
+        },
+        {
+          "rank": 42,
+          "name": "org.springframework:spring-test",
+          "value": 218337
+        },
+        {
+          "rank": 43,
+          "name": "org.springframework:spring-core",
+          "value": 213745
+        },
+        {
+          "rank": 44,
+          "name": "org.springframework:spring-jdbc",
+          "value": 202094
+        },
+        {
+          "rank": 45,
+          "name": "com.squareup.okhttp3:okhttp",
+          "value": 202068
+        },
+        {
+          "rank": 46,
+          "name": "org.apache.httpcomponents:httpclient",
+          "value": 201419
+        },
+        {
+          "rank": 47,
+          "name": "io.jsonwebtoken:jjwt-api",
+          "value": 200441
+        },
+        {
+          "rank": 48,
+          "name": "io.jsonwebtoken:jjwt-impl",
+          "value": 200196
+        },
+        {
+          "rank": 49,
+          "name": "javax.servlet:servlet-api",
+          "value": 197083
+        },
+        {
+          "rank": 50,
+          "name": "io.jsonwebtoken:jjwt-jackson",
+          "value": 196128
+        },
+        {
+          "rank": 51,
+          "name": "org.junit.platform:junit-platform-launcher",
+          "value": 189923
+        },
+        {
+          "rank": 52,
+          "name": "com.alibaba:fastjson",
+          "value": 189111
+        },
+        {
+          "rank": 53,
+          "name": "org.springframework.boot:spring-boot-starter-jdbc",
+          "value": 178272
+        },
+        {
+          "rank": 54,
+          "name": "com.fasterxml.jackson.core:jackson-core",
+          "value": 177069
+        },
+        {
+          "rank": 55,
+          "name": "org.springframework.boot:spring-boot-starter-mail",
+          "value": 174529
+        },
+        {
+          "rank": 56,
+          "name": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+          "value": 172358
+        },
+        {
+          "rank": 57,
+          "name": "org.mybatis.spring.boot:mybatis-spring-boot-starter",
+          "value": 168920
+        },
+        {
+          "rank": 58,
+          "name": "org.jetbrains.kotlin:kotlin-stdlib",
+          "value": 168024
+        },
+        {
+          "rank": 59,
+          "name": "org.apache.poi:poi-ooxml",
+          "value": 167705
+        },
+        {
+          "rank": 60,
+          "name": "io.springfox:springfox-swagger2",
+          "value": 167294
+        },
+        {
+          "rank": 61,
+          "name": "commons-codec:commons-codec",
+          "value": 166666
+        },
+        {
+          "rank": 62,
+          "name": "org.springframework.boot:spring-boot-configuration-processor",
+          "value": 165419
+        },
+        {
+          "rank": 63,
+          "name": "org.json:json",
+          "value": 163697
+        },
+        {
+          "rank": 64,
+          "name": "org.apache.logging.log4j:log4j-core",
+          "value": 156764
+        },
+        {
+          "rank": 65,
+          "name": "io.springfox:springfox-swagger-ui",
+          "value": 155424
+        },
+        {
+          "rank": 66,
+          "name": "commons-fileupload:commons-fileupload",
+          "value": 150549
+        },
+        {
+          "rank": 67,
+          "name": "org.assertj:assertj-core",
+          "value": 149896
+        },
+        {
+          "rank": 68,
+          "name": "io.jsonwebtoken:jjwt",
+          "value": 147663
+        },
+        {
+          "rank": 69,
+          "name": "org.slf4j:slf4j-simple",
+          "value": 147657
+        },
+        {
+          "rank": 70,
+          "name": "com.squareup.picasso:picasso",
+          "value": 145370
+        },
+        {
+          "rank": 71,
+          "name": "org.springframework.boot:spring-boot-starter-data-redis",
+          "value": 144656
+        },
+        {
+          "rank": 72,
+          "name": "com.fasterxml.jackson.core:jackson-annotations",
+          "value": 144230
+        },
+        {
+          "rank": 73,
+          "name": "org.apache.poi:poi",
+          "value": 143419
+        },
+        {
+          "rank": 74,
+          "name": "org.springframework.boot:spring-boot-starter-tomcat",
+          "value": 139512
+        },
+        {
+          "rank": 75,
+          "name": "org.springframework:spring-tx",
+          "value": 138401
+        },
+        {
+          "rank": 76,
+          "name": "org.springframework:spring-orm",
+          "value": 136871
+        },
+        {
+          "rank": 77,
+          "name": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+          "value": 135672
+        },
+        {
+          "rank": 78,
+          "name": "org.springframework:spring-context-support",
+          "value": 132996
+        },
+        {
+          "rank": 79,
+          "name": "commons-lang:commons-lang",
+          "value": 131637
+        },
+        {
+          "rank": 80,
+          "name": "org.springframework.boot:spring-boot-starter-data-mongodb",
+          "value": 128559
+        },
+        {
+          "rank": 81,
+          "name": "org.slf4j:jcl-over-slf4j",
+          "value": 127855
+        },
+        {
+          "rank": 82,
+          "name": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+          "value": 127594
+        },
+        {
+          "rank": 83,
+          "name": "javax.xml.bind:jaxb-api",
+          "value": 127197
+        },
+        {
+          "rank": 84,
+          "name": "org.springframework.boot:spring-boot-starter-webflux",
+          "value": 127098
+        },
+        {
+          "rank": 85,
+          "name": "com.squareup.okhttp3:logging-interceptor",
+          "value": 126287
+        },
+        {
+          "rank": 86,
+          "name": "org.springframework:spring-beans",
+          "value": 125239
+        },
+        {
+          "rank": 87,
+          "name": "org.mybatis:mybatis",
+          "value": 125118
+        },
+        {
+          "rank": 88,
+          "name": "org.springframework.cloud:spring-cloud-dependencies",
+          "value": 123767
+        },
+        {
+          "rank": 89,
+          "name": "org.springframework.boot:spring-boot-starter-aop",
+          "value": 121470
+        },
+        {
+          "rank": 90,
+          "name": "javax.validation:validation-api",
+          "value": 121042
+        },
+        {
+          "rank": 91,
+          "name": "org.hibernate:hibernate-entitymanager",
+          "value": 121025
+        },
+        {
+          "rank": 92,
+          "name": "org.hibernate:hibernate-validator",
+          "value": 120977
+        },
+        {
+          "rank": 93,
+          "name": "com.facebook.react:react-android",
+          "value": 119842
+        },
+        {
+          "rank": 94,
+          "name": "org.aspectj:aspectjweaver",
+          "value": 119704
+        },
+        {
+          "rank": 95,
+          "name": "javax.servlet.jsp:jsp-api",
+          "value": 119686
+        },
+        {
+          "rank": 96,
+          "name": "com.facebook.react:hermes-android",
+          "value": 118824
+        },
+        {
+          "rank": 97,
+          "name": "org.apache.logging.log4j:log4j-api",
+          "value": 116353
+        },
+        {
+          "rank": 98,
+          "name": "io.rest-assured:rest-assured",
+          "value": 114524
+        },
+        {
+          "rank": 99,
+          "name": "joda-time:joda-time",
+          "value": 114181
+        },
+        {
+          "rank": 100,
+          "name": "org.jsoup:jsoup",
+          "value": 111153
+        }
+      ]
+    },
+    "NuGet": {
+      "language": "C#",
+      "registry": "nuget.org",
+      "source_url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100",
+      "packages": [
+        {
+          "rank": 1,
+          "name": "xunit",
+          "value": 262662
+        },
+        {
+          "rank": 2,
+          "name": "xunit.runner.visualstudio",
+          "value": 253223
+        },
+        {
+          "rank": 3,
+          "name": "coverlet.collector",
+          "value": 245988
+        },
+        {
+          "rank": 4,
+          "name": "bootstrap",
+          "value": 215041
+        },
+        {
+          "rank": 5,
+          "name": "owin",
+          "value": 80886
+        },
+        {
+          "rank": 6,
+          "name": "xunit.extensibility.core",
+          "value": 39756
+        },
+        {
+          "rank": 7,
+          "name": "xunit.assert",
+          "value": 38564
+        },
+        {
+          "rank": 8,
+          "name": "xunit.abstractions",
+          "value": 38491
+        },
+        {
+          "rank": 9,
+          "name": "xunit.extensibility.execution",
+          "value": 37964
+        },
+        {
+          "rank": 10,
+          "name": "xunit.core",
+          "value": 37855
+        },
+        {
+          "rank": 11,
+          "name": "log4net",
+          "value": 37070
+        },
+        {
+          "rank": 12,
+          "name": "knockoutjs",
+          "value": 29812
+        },
+        {
+          "rank": 13,
+          "name": "xunit.analyzers",
+          "value": 28937
+        },
+        {
+          "rank": 14,
+          "name": "popper.js",
+          "value": 26488
+        },
+        {
+          "rank": 15,
+          "name": "nunit",
+          "value": 19443
+        },
+        {
+          "rank": 16,
+          "name": "microsoft.applicationinsights.agent.intercept",
+          "value": 17857
+        },
+        {
+          "rank": 17,
+          "name": "microsoft.aspnet.providers.core",
+          "value": 13794
+        },
+        {
+          "rank": 18,
+          "name": "sqlite-net-pcl",
+          "value": 12831
+        },
+        {
+          "rank": 19,
+          "name": "coverlet.msbuild",
+          "value": 11423
+        },
+        {
+          "rank": 20,
+          "name": "xunit.runner.console",
+          "value": 11109
+        },
+        {
+          "rank": 21,
+          "name": "microsoft.aspnet.telemetrycorrelation",
+          "value": 9865
+        },
+        {
+          "rank": 22,
+          "name": "microsoft.aspnet.web.optimization.webforms",
+          "value": 8358
+        },
+        {
+          "rank": 23,
+          "name": "xunit.v3",
+          "value": 7288
+        },
+        {
+          "rank": 24,
+          "name": "protobuf-net",
+          "value": 7284
+        },
+        {
+          "rank": 25,
+          "name": "microsoft.applicationinsights.javascript",
+          "value": 6430
+        },
+        {
+          "rank": 26,
+          "name": "angularjs",
+          "value": 6256
+        },
+        {
+          "rank": 27,
+          "name": "mongocsharpdriver",
+          "value": 5074
+        },
+        {
+          "rank": 28,
+          "name": "toastr",
+          "value": 5010
+        },
+        {
+          "rank": 29,
+          "name": "elmah.corelibrary",
+          "value": 4716
+        },
+        {
+          "rank": 30,
+          "name": "xunit.extensions",
+          "value": 4712
+        },
+        {
+          "rank": 31,
+          "name": "structuremap",
+          "value": 4470
+        },
+        {
+          "rank": 32,
+          "name": "microsoft.sqlserver.compact",
+          "value": 4394
+        },
+        {
+          "rank": 33,
+          "name": "itext7",
+          "value": 4287
+        },
+        {
+          "rank": 34,
+          "name": "jquery.datatables",
+          "value": 3985
+        },
+        {
+          "rank": 35,
+          "name": "elmah",
+          "value": 3178
+        },
+        {
+          "rank": 36,
+          "name": "morelinq",
+          "value": 3166
+        },
+        {
+          "rank": 37,
+          "name": "prometheus-net",
+          "value": 2621
+        },
+        {
+          "rank": 38,
+          "name": "cef.redist.x64",
+          "value": 2594
+        },
+        {
+          "rank": 39,
+          "name": "cef.redist.x86",
+          "value": 2575
+        },
+        {
+          "rank": 40,
+          "name": "xunit.runners",
+          "value": 2488
+        },
+        {
+          "rank": 41,
+          "name": "bunit",
+          "value": 2440
+        },
+        {
+          "rank": 42,
+          "name": "microsoft.visualstudio.debugger.contracts",
+          "value": 2402
+        },
+        {
+          "rank": 43,
+          "name": "microsoft.aspnet.web.optimization.ru",
+          "value": 2342
+        },
+        {
+          "rank": 44,
+          "name": "xmlrpcnet",
+          "value": 2112
+        },
+        {
+          "rank": 45,
+          "name": "boost",
+          "value": 2060
+        },
+        {
+          "rank": 46,
+          "name": "jquery",
+          "value": 1986
+        },
+        {
+          "rank": 47,
+          "name": "entityframework.ru",
+          "value": 1926
+        },
+        {
+          "rank": 48,
+          "name": "json2",
+          "value": 1854
+        },
+        {
+          "rank": 49,
+          "name": "bootbox",
+          "value": 1843
+        },
+        {
+          "rank": 50,
+          "name": "linq2db",
+          "value": 1823
+        },
+        {
+          "rank": 51,
+          "name": "moq",
+          "value": 1784
+        },
+        {
+          "rank": 52,
+          "name": "starkbank-ecdsa",
+          "value": 1775
+        },
+        {
+          "rank": 53,
+          "name": "entityframework.es",
+          "value": 1753
+        },
+        {
+          "rank": 54,
+          "name": "dotenv.net",
+          "value": 1675
+        },
+        {
+          "rank": 55,
+          "name": "nupengl.core.redist",
+          "value": 1632
+        },
+        {
+          "rank": 56,
+          "name": "nupengl.core",
+          "value": 1623
+        },
+        {
+          "rank": 57,
+          "name": "microsoft.aspnet.membership.openauth",
+          "value": 1601
+        },
+        {
+          "rank": 58,
+          "name": "itext",
+          "value": 1563
+        },
+        {
+          "rank": 59,
+          "name": "unity.mvc",
+          "value": 1558
+        },
+        {
+          "rank": 60,
+          "name": "sqlite-net",
+          "value": 1471
+        },
+        {
+          "rank": 61,
+          "name": "jquery.mobile",
+          "value": 1450
+        },
+        {
+          "rank": 62,
+          "name": "xunit.v3.extensibility.core",
+          "value": 1449
+        },
+        {
+          "rank": 63,
+          "name": "dotnet-aspnet-codegenerator",
+          "value": 1440
+        },
+        {
+          "rank": 64,
+          "name": "jose-jwt",
+          "value": 1410
+        },
+        {
+          "rank": 65,
+          "name": "newtonsoft.json",
+          "value": 1371
+        },
+        {
+          "rank": 66,
+          "name": "dapper",
+          "value": 1328
+        },
+        {
+          "rank": 67,
+          "name": "underscore.js",
+          "value": 1304
+        },
+        {
+          "rank": 68,
+          "name": "itext.commons",
+          "value": 1298
+        },
+        {
+          "rank": 69,
+          "name": "xunit.v3.assert",
+          "value": 1295
+        },
+        {
+          "rank": 70,
+          "name": "xunit.v3.mtp-v2",
+          "value": 1287
+        },
+        {
+          "rank": 71,
+          "name": "structuremap.web",
+          "value": 1269
+        },
+        {
+          "rank": 72,
+          "name": "ini-parser",
+          "value": 1267
+        },
+        {
+          "rank": 73,
+          "name": "dotless",
+          "value": 1257
+        },
+        {
+          "rank": 74,
+          "name": "semver",
+          "value": 1256
+        },
+        {
+          "rank": 75,
+          "name": "psake",
+          "value": 1256
+        },
+        {
+          "rank": 76,
+          "name": "microsoft.aspnet.web.optimization.zh-hant",
+          "value": 1245
+        },
+        {
+          "rank": 77,
+          "name": "itextsharp.xmlworker",
+          "value": 1236
+        },
+        {
+          "rank": 78,
+          "name": "microsoft.aspnet.web.optimization.pt-br",
+          "value": 1235
+        },
+        {
+          "rank": 79,
+          "name": "itext7.bouncy-castle-adapter",
+          "value": 1217
+        },
+        {
+          "rank": 80,
+          "name": "facebook",
+          "value": 1216
+        },
+        {
+          "rank": 81,
+          "name": "microsoft.entityframeworkcore.sqlserver",
+          "value": 1196
+        },
+        {
+          "rank": 82,
+          "name": "xunit.runner.utility",
+          "value": 1194
+        },
+        {
+          "rank": 83,
+          "name": "xamarin.android.arch.core.runtime",
+          "value": 1176
+        },
+        {
+          "rank": 84,
+          "name": "ncrontab",
+          "value": 1174
+        },
+        {
+          "rank": 85,
+          "name": "nunit.extension.nunitprojectloader",
+          "value": 1170
+        },
+        {
+          "rank": 86,
+          "name": "reactiveui-core",
+          "value": 1170
+        },
+        {
+          "rank": 87,
+          "name": "xamarin.android.support.collections",
+          "value": 1162
+        },
+        {
+          "rank": 88,
+          "name": "xamarin.android.support.versionedparcelable",
+          "value": 1160
+        },
+        {
+          "rank": 89,
+          "name": "xamarin.android.support.viewpager",
+          "value": 1160
+        },
+        {
+          "rank": 90,
+          "name": "xamarin.android.arch.lifecycle.livedata.core",
+          "value": 1160
+        },
+        {
+          "rank": 91,
+          "name": "xamarin.android.support.interpolator",
+          "value": 1160
+        },
+        {
+          "rank": 92,
+          "name": "xamarin.android.support.cursoradapter",
+          "value": 1160
+        },
+        {
+          "rank": 93,
+          "name": "xamarin.android.support.slidingpanelayout",
+          "value": 1159
+        },
+        {
+          "rank": 94,
+          "name": "xamarin.android.support.print",
+          "value": 1159
+        },
+        {
+          "rank": 95,
+          "name": "xamarin.android.support.localbroadcastmanager",
+          "value": 1159
+        },
+        {
+          "rank": 96,
+          "name": "xamarin.android.support.customview",
+          "value": 1159
+        },
+        {
+          "rank": 97,
+          "name": "xamarin.android.support.documentfile",
+          "value": 1159
+        },
+        {
+          "rank": 98,
+          "name": "xamarin.android.support.coordinaterlayout",
+          "value": 1159
+        },
+        {
+          "rank": 99,
+          "name": "xamarin.android.support.asynclayoutinflater",
+          "value": 1159
+        },
+        {
+          "rank": 100,
+          "name": "librdkafka.redist",
+          "value": 1146
+        }
+      ]
+    },
+    "Go": {
+      "language": "Go",
+      "registry": "proxy.golang.org",
+      "source_url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100",
+      "packages": [
+        {
+          "rank": 1,
+          "name": "golang.org/x/sys",
+          "value": 844571
+        },
+        {
+          "rank": 2,
+          "name": "golang.org/x/text",
+          "value": 769457
+        },
+        {
+          "rank": 3,
+          "name": "github.com/davecgh/go-spew",
+          "value": 765621
+        },
+        {
+          "rank": 4,
+          "name": "github.com/stretchr/testify",
+          "value": 760371
+        },
+        {
+          "rank": 5,
+          "name": "github.com/pmezard/go-difflib",
+          "value": 757033
+        },
+        {
+          "rank": 6,
+          "name": "gopkg.in/check.v1",
+          "value": 740852
+        },
+        {
+          "rank": 7,
+          "name": "golang.org/x/net",
+          "value": 729182
+        },
+        {
+          "rank": 8,
+          "name": "golang.org/x/crypto",
+          "value": 714019
+        },
+        {
+          "rank": 9,
+          "name": "github.com/stretchr/objx",
+          "value": 663231
+        },
+        {
+          "rank": 10,
+          "name": "gopkg.in/yaml.v3",
+          "value": 653704
+        },
+        {
+          "rank": 11,
+          "name": "golang.org/x/tools",
+          "value": 581335
+        },
+        {
+          "rank": 12,
+          "name": "golang.org/x/sync",
+          "value": 580947
+        },
+        {
+          "rank": 13,
+          "name": "github.com/google/go-cmp",
+          "value": 557809
+        },
+        {
+          "rank": 14,
+          "name": "golang.org/x/xerrors",
+          "value": 506445
+        },
+        {
+          "rank": 15,
+          "name": "github.com/mattn/go-isatty",
+          "value": 496290
+        },
+        {
+          "rank": 16,
+          "name": "gopkg.in/yaml.v2",
+          "value": 490631
+        },
+        {
+          "rank": 17,
+          "name": "github.com/golang/protobuf",
+          "value": 465789
+        },
+        {
+          "rank": 18,
+          "name": "github.com/kr/text",
+          "value": 462810
+        },
+        {
+          "rank": 19,
+          "name": "github.com/kr/pretty",
+          "value": 453279
+        },
+        {
+          "rank": 20,
+          "name": "google.golang.org/protobuf",
+          "value": 452416
+        },
+        {
+          "rank": 21,
+          "name": "github.com/google/uuid",
+          "value": 433019
+        },
+        {
+          "rank": 22,
+          "name": "golang.org/x/mod",
+          "value": 428454
+        },
+        {
+          "rank": 23,
+          "name": "golang.org/x/term",
+          "value": 416199
+        },
+        {
+          "rank": 24,
+          "name": "github.com/pkg/errors",
+          "value": 409399
+        },
+        {
+          "rank": 25,
+          "name": "github.com/kr/pty",
+          "value": 389919
+        },
+        {
+          "rank": 26,
+          "name": "github.com/rogpeppe/go-internal",
+          "value": 365195
+        },
+        {
+          "rank": 27,
+          "name": "github.com/json-iterator/go",
+          "value": 360908
+        },
+        {
+          "rank": 28,
+          "name": "github.com/modern-go/concurrent",
+          "value": 359438
+        },
+        {
+          "rank": 29,
+          "name": "github.com/modern-go/reflect2",
+          "value": 359411
+        },
+        {
+          "rank": 30,
+          "name": "github.com/BurntSushi/toml",
+          "value": 358078
+        },
+        {
+          "rank": 31,
+          "name": "golang.org/x/exp",
+          "value": 355381
+        },
+        {
+          "rank": 32,
+          "name": "google.golang.org/grpc",
+          "value": 349275
+        },
+        {
+          "rank": 33,
+          "name": "github.com/google/gofuzz",
+          "value": 343673
+        },
+        {
+          "rank": 34,
+          "name": "github.com/yuin/goldmark",
+          "value": 341522
+        },
+        {
+          "rank": 35,
+          "name": "golang.org/x/oauth2",
+          "value": 331009
+        },
+        {
+          "rank": 36,
+          "name": "github.com/spf13/pflag",
+          "value": 321921
+        },
+        {
+          "rank": 37,
+          "name": "github.com/mattn/go-colorable",
+          "value": 320883
+        },
+        {
+          "rank": 38,
+          "name": "google.golang.org/appengine",
+          "value": 312769
+        },
+        {
+          "rank": 39,
+          "name": "github.com/prometheus/client_model",
+          "value": 312321
+        },
+        {
+          "rank": 40,
+          "name": "github.com/fsnotify/fsnotify",
+          "value": 312008
+        },
+        {
+          "rank": 41,
+          "name": "golang.org/x/time",
+          "value": 310468
+        },
+        {
+          "rank": 42,
+          "name": "golang.org/x/lint",
+          "value": 307824
+        },
+        {
+          "rank": 43,
+          "name": "github.com/sirupsen/logrus",
+          "value": 303169
+        },
+        {
+          "rank": 44,
+          "name": "google.golang.org/genproto",
+          "value": 299530
+        },
+        {
+          "rank": 45,
+          "name": "honnef.co/go/tools",
+          "value": 297017
+        },
+        {
+          "rank": 46,
+          "name": "cloud.google.com/go",
+          "value": 292098
+        },
+        {
+          "rank": 47,
+          "name": "github.com/golang/mock",
+          "value": 289934
+        },
+        {
+          "rank": 48,
+          "name": "github.com/golang/glog",
+          "value": 287536
+        },
+        {
+          "rank": 49,
+          "name": "github.com/kisielk/gotool",
+          "value": 279114
+        },
+        {
+          "rank": 50,
+          "name": "github.com/client9/misspell",
+          "value": 272664
+        },
+        {
+          "rank": 51,
+          "name": "github.com/creack/pty",
+          "value": 266383
+        },
+        {
+          "rank": 52,
+          "name": "go.uber.org/multierr",
+          "value": 265326
+        },
+        {
+          "rank": 53,
+          "name": "gopkg.in/errgo.v2",
+          "value": 259086
+        },
+        {
+          "rank": 54,
+          "name": "github.com/google/pprof",
+          "value": 258824
+        },
+        {
+          "rank": 55,
+          "name": "github.com/gogo/protobuf",
+          "value": 252023
+        },
+        {
+          "rank": 56,
+          "name": "go.uber.org/atomic",
+          "value": 247491
+        },
+        {
+          "rank": 57,
+          "name": "github.com/mitchellh/mapstructure",
+          "value": 245982
+        },
+        {
+          "rank": 58,
+          "name": "github.com/golang/groupcache",
+          "value": 244066
+        },
+        {
+          "rank": 59,
+          "name": "github.com/cespare/xxhash/v2",
+          "value": 241036
+        },
+        {
+          "rank": 60,
+          "name": "github.com/envoyproxy/protoc-gen-validate",
+          "value": 239972
+        },
+        {
+          "rank": 61,
+          "name": "go.uber.org/zap",
+          "value": 239507
+        },
+        {
+          "rank": 62,
+          "name": "github.com/envoyproxy/go-control-plane",
+          "value": 239146
+        },
+        {
+          "rank": 63,
+          "name": "github.com/census-instrumentation/opencensus-proto",
+          "value": 238022
+        },
+        {
+          "rank": 64,
+          "name": "github.com/russross/blackfriday/v2",
+          "value": 237988
+        },
+        {
+          "rank": 65,
+          "name": "github.com/google/btree",
+          "value": 235601
+        },
+        {
+          "rank": 66,
+          "name": "github.com/spf13/cobra",
+          "value": 235566
+        },
+        {
+          "rank": 67,
+          "name": "github.com/cpuguy83/go-md2man/v2",
+          "value": 235448
+        },
+        {
+          "rank": 68,
+          "name": "github.com/ugorji/go/codec",
+          "value": 233225
+        },
+        {
+          "rank": 69,
+          "name": "github.com/inconshreveable/mousetrap",
+          "value": 233141
+        },
+        {
+          "rank": 70,
+          "name": "golang.org/x/image",
+          "value": 230884
+        },
+        {
+          "rank": 71,
+          "name": "github.com/gorilla/websocket",
+          "value": 229861
+        },
+        {
+          "rank": 72,
+          "name": "github.com/hashicorp/golang-lru",
+          "value": 229385
+        },
+        {
+          "rank": 73,
+          "name": "google.golang.org/api",
+          "value": 227379
+        },
+        {
+          "rank": 74,
+          "name": "github.com/konsorten/go-windows-terminal-sequences",
+          "value": 226441
+        },
+        {
+          "rank": 75,
+          "name": "go.opencensus.io",
+          "value": 225072
+        },
+        {
+          "rank": 76,
+          "name": "github.com/prometheus/procfs",
+          "value": 224527
+        },
+        {
+          "rank": 77,
+          "name": "github.com/klauspost/compress",
+          "value": 224107
+        },
+        {
+          "rank": 78,
+          "name": "github.com/spf13/afero",
+          "value": 221857
+        },
+        {
+          "rank": 79,
+          "name": "github.com/prometheus/client_golang",
+          "value": 220775
+        },
+        {
+          "rank": 80,
+          "name": "github.com/prometheus/common",
+          "value": 220689
+        },
+        {
+          "rank": 81,
+          "name": "github.com/go-sql-driver/mysql",
+          "value": 220037
+        },
+        {
+          "rank": 82,
+          "name": "github.com/beorn7/perks",
+          "value": 219563
+        },
+        {
+          "rank": 83,
+          "name": "github.com/spf13/cast",
+          "value": 218273
+        },
+        {
+          "rank": 84,
+          "name": "github.com/googleapis/gax-go/v2",
+          "value": 216182
+        },
+        {
+          "rank": 85,
+          "name": "github.com/onsi/gomega",
+          "value": 215626
+        },
+        {
+          "rank": 86,
+          "name": "github.com/go-playground/universal-translator",
+          "value": 215339
+        },
+        {
+          "rank": 87,
+          "name": "github.com/go-playground/locales",
+          "value": 215310
+        },
+        {
+          "rank": 88,
+          "name": "github.com/leodido/go-urn",
+          "value": 214926
+        },
+        {
+          "rank": 89,
+          "name": "github.com/google/renameio",
+          "value": 214821
+        },
+        {
+          "rank": 90,
+          "name": "github.com/go-stack/stack",
+          "value": 211287
+        },
+        {
+          "rank": 91,
+          "name": "github.com/kisielk/errcheck",
+          "value": 209465
+        },
+        {
+          "rank": 92,
+          "name": "github.com/ghodss/yaml",
+          "value": 209251
+        },
+        {
+          "rank": 93,
+          "name": "github.com/fatih/color",
+          "value": 203844
+        },
+        {
+          "rank": 94,
+          "name": "github.com/go-playground/validator/v10",
+          "value": 202793
+        },
+        {
+          "rank": 95,
+          "name": "github.com/golang/snappy",
+          "value": 200965
+        },
+        {
+          "rank": 96,
+          "name": "github.com/lib/pq",
+          "value": 200238
+        },
+        {
+          "rank": 97,
+          "name": "github.com/spf13/viper",
+          "value": 199519
+        },
+        {
+          "rank": 98,
+          "name": "github.com/google/martian",
+          "value": 199007
+        },
+        {
+          "rank": 99,
+          "name": "github.com/cncf/udpa/go",
+          "value": 198275
+        },
+        {
+          "rank": 100,
+          "name": "github.com/jstemmer/go-junit-report",
+          "value": 198146
+        }
+      ]
+    },
+    "crates.io": {
+      "language": "Rust",
+      "registry": "crates.io",
+      "source_url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100",
+      "packages": [
+        {
+          "rank": 1,
+          "name": "libc",
+          "value": 594881
+        },
+        {
+          "rank": 2,
+          "name": "quote",
+          "value": 588826
+        },
+        {
+          "rank": 3,
+          "name": "syn",
+          "value": 587264
+        },
+        {
+          "rank": 4,
+          "name": "proc-macro2",
+          "value": 586178
+        },
+        {
+          "rank": 5,
+          "name": "cfg-if",
+          "value": 574830
+        },
+        {
+          "rank": 6,
+          "name": "serde",
+          "value": 534798
+        },
+        {
+          "rank": 7,
+          "name": "bitflags",
+          "value": 525270
+        },
+        {
+          "rank": 8,
+          "name": "memchr",
+          "value": 525134
+        },
+        {
+          "rank": 9,
+          "name": "log",
+          "value": 510122
+        },
+        {
+          "rank": 10,
+          "name": "unicode-ident",
+          "value": 502046
+        },
+        {
+          "rank": 11,
+          "name": "serde_derive",
+          "value": 492990
+        },
+        {
+          "rank": 12,
+          "name": "autocfg",
+          "value": 492331
+        },
+        {
+          "rank": 13,
+          "name": "once_cell",
+          "value": 482375
+        },
+        {
+          "rank": 14,
+          "name": "serde_json",
+          "value": 465855
+        },
+        {
+          "rank": 15,
+          "name": "wasi",
+          "value": 462300
+        },
+        {
+          "rank": 16,
+          "name": "itoa",
+          "value": 461426
+        },
+        {
+          "rank": 17,
+          "name": "getrandom",
+          "value": 452550
+        },
+        {
+          "rank": 18,
+          "name": "cc",
+          "value": 446817
+        },
+        {
+          "rank": 19,
+          "name": "smallvec",
+          "value": 434613
+        },
+        {
+          "rank": 20,
+          "name": "windows-sys",
+          "value": 424899
+        },
+        {
+          "rank": 21,
+          "name": "hashbrown",
+          "value": 423114
+        },
+        {
+          "rank": 22,
+          "name": "num-traits",
+          "value": 418007
+        },
+        {
+          "rank": 23,
+          "name": "thiserror",
+          "value": 412716
+        },
+        {
+          "rank": 24,
+          "name": "version_check",
+          "value": 408136
+        },
+        {
+          "rank": 25,
+          "name": "windows_i686_gnu",
+          "value": 406475
+        },
+        {
+          "rank": 26,
+          "name": "windows_i686_msvc",
+          "value": 406475
+        },
+        {
+          "rank": 27,
+          "name": "windows_x86_64_gnu",
+          "value": 406475
+        },
+        {
+          "rank": 28,
+          "name": "windows_x86_64_msvc",
+          "value": 406475
+        },
+        {
+          "rank": 29,
+          "name": "windows_aarch64_msvc",
+          "value": 406279
+        },
+        {
+          "rank": 30,
+          "name": "redox_syscall",
+          "value": 405097
+        },
+        {
+          "rank": 31,
+          "name": "rand",
+          "value": 404881
+        },
+        {
+          "rank": 32,
+          "name": "indexmap",
+          "value": 404448
+        },
+        {
+          "rank": 33,
+          "name": "winapi",
+          "value": 398204
+        },
+        {
+          "rank": 34,
+          "name": "thiserror-impl",
+          "value": 396919
+        },
+        {
+          "rank": 35,
+          "name": "regex-syntax",
+          "value": 395680
+        },
+        {
+          "rank": 36,
+          "name": "scopeguard",
+          "value": 393489
+        },
+        {
+          "rank": 37,
+          "name": "wasm-bindgen",
+          "value": 392831
+        },
+        {
+          "rank": 38,
+          "name": "pin-project-lite",
+          "value": 392066
+        },
+        {
+          "rank": 39,
+          "name": "winapi-i686-pc-windows-gnu",
+          "value": 391663
+        },
+        {
+          "rank": 40,
+          "name": "winapi-x86_64-pc-windows-gnu",
+          "value": 391663
+        },
+        {
+          "rank": 41,
+          "name": "bumpalo",
+          "value": 390869
+        },
+        {
+          "rank": 42,
+          "name": "rand_core",
+          "value": 390249
+        },
+        {
+          "rank": 43,
+          "name": "wasm-bindgen-shared",
+          "value": 387072
+        },
+        {
+          "rank": 44,
+          "name": "wasm-bindgen-macro",
+          "value": 387031
+        },
+        {
+          "rank": 45,
+          "name": "wasm-bindgen-macro-support",
+          "value": 387017
+        },
+        {
+          "rank": 46,
+          "name": "lazy_static",
+          "value": 386964
+        },
+        {
+          "rank": 47,
+          "name": "regex",
+          "value": 383051
+        },
+        {
+          "rank": 48,
+          "name": "windows_x86_64_gnullvm",
+          "value": 381491
+        },
+        {
+          "rank": 49,
+          "name": "windows_aarch64_gnullvm",
+          "value": 381488
+        },
+        {
+          "rank": 50,
+          "name": "aho-corasick",
+          "value": 381194
+        },
+        {
+          "rank": 51,
+          "name": "js-sys",
+          "value": 380613
+        },
+        {
+          "rank": 52,
+          "name": "bytes",
+          "value": 377021
+        },
+        {
+          "rank": 53,
+          "name": "slab",
+          "value": 376818
+        },
+        {
+          "rank": 54,
+          "name": "lock_api",
+          "value": 371183
+        },
+        {
+          "rank": 55,
+          "name": "ryu",
+          "value": 369737
+        },
+        {
+          "rank": 56,
+          "name": "futures-core",
+          "value": 368378
+        },
+        {
+          "rank": 57,
+          "name": "windows-targets",
+          "value": 365396
+        },
+        {
+          "rank": 58,
+          "name": "parking_lot",
+          "value": 363039
+        },
+        {
+          "rank": 59,
+          "name": "parking_lot_core",
+          "value": 361821
+        },
+        {
+          "rank": 60,
+          "name": "base64",
+          "value": 361541
+        },
+        {
+          "rank": 61,
+          "name": "percent-encoding",
+          "value": 361268
+        },
+        {
+          "rank": 62,
+          "name": "futures-util",
+          "value": 354967
+        },
+        {
+          "rank": 63,
+          "name": "futures-task",
+          "value": 351381
+        },
+        {
+          "rank": 64,
+          "name": "heck",
+          "value": 348719
+        },
+        {
+          "rank": 65,
+          "name": "tokio",
+          "value": 343178
+        },
+        {
+          "rank": 66,
+          "name": "rand_chacha",
+          "value": 339394
+        },
+        {
+          "rank": 67,
+          "name": "tracing",
+          "value": 338468
+        },
+        {
+          "rank": 68,
+          "name": "byteorder",
+          "value": 334390
+        },
+        {
+          "rank": 69,
+          "name": "miniz_oxide",
+          "value": 334248
+        },
+        {
+          "rank": 70,
+          "name": "fnv",
+          "value": 332663
+        },
+        {
+          "rank": 71,
+          "name": "ppv-lite86",
+          "value": 331559
+        },
+        {
+          "rank": 72,
+          "name": "mio",
+          "value": 331177
+        },
+        {
+          "rank": 73,
+          "name": "tracing-core",
+          "value": 331023
+        },
+        {
+          "rank": 74,
+          "name": "typenum",
+          "value": 327978
+        },
+        {
+          "rank": 75,
+          "name": "core-foundation-sys",
+          "value": 324797
+        },
+        {
+          "rank": 76,
+          "name": "pkg-config",
+          "value": 324352
+        },
+        {
+          "rank": 77,
+          "name": "crossbeam-utils",
+          "value": 318906
+        },
+        {
+          "rank": 78,
+          "name": "regex-automata",
+          "value": 318032
+        },
+        {
+          "rank": 79,
+          "name": "rustversion",
+          "value": 317270
+        },
+        {
+          "rank": 80,
+          "name": "anyhow",
+          "value": 314786
+        },
+        {
+          "rank": 81,
+          "name": "hermit-abi",
+          "value": 313848
+        },
+        {
+          "rank": 82,
+          "name": "futures-channel",
+          "value": 313486
+        },
+        {
+          "rank": 83,
+          "name": "digest",
+          "value": 312742
+        },
+        {
+          "rank": 84,
+          "name": "strsim",
+          "value": 312253
+        },
+        {
+          "rank": 85,
+          "name": "winapi-util",
+          "value": 311956
+        },
+        {
+          "rank": 86,
+          "name": "block-buffer",
+          "value": 310025
+        },
+        {
+          "rank": 87,
+          "name": "url",
+          "value": 309714
+        },
+        {
+          "rank": 88,
+          "name": "web-sys",
+          "value": 309548
+        },
+        {
+          "rank": 89,
+          "name": "generic-array",
+          "value": 307240
+        },
+        {
+          "rank": 90,
+          "name": "cpufeatures",
+          "value": 305258
+        },
+        {
+          "rank": 91,
+          "name": "equivalent",
+          "value": 304436
+        },
+        {
+          "rank": 92,
+          "name": "idna",
+          "value": 304099
+        },
+        {
+          "rank": 93,
+          "name": "form_urlencoded",
+          "value": 301233
+        },
+        {
+          "rank": 94,
+          "name": "futures-sink",
+          "value": 299539
+        },
+        {
+          "rank": 95,
+          "name": "semver",
+          "value": 297372
+        },
+        {
+          "rank": 96,
+          "name": "socket2",
+          "value": 296316
+        },
+        {
+          "rank": 97,
+          "name": "futures-io",
+          "value": 293315
+        },
+        {
+          "rank": 98,
+          "name": "errno",
+          "value": 293185
+        },
+        {
+          "rank": 99,
+          "name": "either",
+          "value": 289573
+        },
+        {
+          "rank": 100,
+          "name": "fastrand",
+          "value": 287707
+        }
+      ]
+    },
+    "Packagist": {
+      "language": "PHP",
+      "registry": "packagist.org",
+      "source_url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100",
+      "packages": [
+        {
+          "rank": 1,
+          "name": "phpunit/phpunit",
+          "value": 1760256
+        },
+        {
+          "rank": 2,
+          "name": "psr/log",
+          "value": 1550899
+        },
+        {
+          "rank": 3,
+          "name": "symfony/polyfill-mbstring",
+          "value": 1488460
+        },
+        {
+          "rank": 4,
+          "name": "symfony/console",
+          "value": 1466313
+        },
+        {
+          "rank": 5,
+          "name": "phpunit/php-code-coverage",
+          "value": 1433717
+        },
+        {
+          "rank": 6,
+          "name": "phpunit/php-file-iterator",
+          "value": 1432255
+        },
+        {
+          "rank": 7,
+          "name": "phpunit/php-timer",
+          "value": 1432149
+        },
+        {
+          "rank": 8,
+          "name": "phpunit/php-text-template",
+          "value": 1431726
+        },
+        {
+          "rank": 9,
+          "name": "sebastian/diff",
+          "value": 1431431
+        },
+        {
+          "rank": 10,
+          "name": "sebastian/comparator",
+          "value": 1427638
+        },
+        {
+          "rank": 11,
+          "name": "symfony/finder",
+          "value": 1426747
+        },
+        {
+          "rank": 12,
+          "name": "sebastian/exporter",
+          "value": 1425577
+        },
+        {
+          "rank": 13,
+          "name": "symfony/event-dispatcher",
+          "value": 1425166
+        },
+        {
+          "rank": 14,
+          "name": "sebastian/version",
+          "value": 1424029
+        },
+        {
+          "rank": 15,
+          "name": "sebastian/environment",
+          "value": 1422792
+        },
+        {
+          "rank": 16,
+          "name": "sebastian/recursion-context",
+          "value": 1419618
+        },
+        {
+          "rank": 17,
+          "name": "sebastian/global-state",
+          "value": 1416173
+        },
+        {
+          "rank": 18,
+          "name": "symfony/process",
+          "value": 1392260
+        },
+        {
+          "rank": 19,
+          "name": "nikic/php-parser",
+          "value": 1391723
+        },
+        {
+          "rank": 20,
+          "name": "monolog/monolog",
+          "value": 1387055
+        },
+        {
+          "rank": 21,
+          "name": "doctrine/inflector",
+          "value": 1370862
+        },
+        {
+          "rank": 22,
+          "name": "psr/container",
+          "value": 1369386
+        },
+        {
+          "rank": 23,
+          "name": "symfony/http-foundation",
+          "value": 1366981
+        },
+        {
+          "rank": 24,
+          "name": "symfony/http-kernel",
+          "value": 1356533
+        },
+        {
+          "rank": 25,
+          "name": "symfony/var-dumper",
+          "value": 1355596
+        },
+        {
+          "rank": 26,
+          "name": "myclabs/deep-copy",
+          "value": 1347460
+        },
+        {
+          "rank": 27,
+          "name": "symfony/translation",
+          "value": 1339719
+        },
+        {
+          "rank": 28,
+          "name": "sebastian/object-enumerator",
+          "value": 1337878
+        },
+        {
+          "rank": 29,
+          "name": "symfony/routing",
+          "value": 1331923
+        },
+        {
+          "rank": 30,
+          "name": "doctrine/lexer",
+          "value": 1329202
+        },
+        {
+          "rank": 31,
+          "name": "webmozart/assert",
+          "value": 1310274
+        },
+        {
+          "rank": 32,
+          "name": "symfony/css-selector",
+          "value": 1310219
+        },
+        {
+          "rank": 33,
+          "name": "sebastian/code-unit-reverse-lookup",
+          "value": 1298680
+        },
+        {
+          "rank": 34,
+          "name": "sebastian/object-reflector",
+          "value": 1283067
+        },
+        {
+          "rank": 35,
+          "name": "phar-io/version",
+          "value": 1283065
+        },
+        {
+          "rank": 36,
+          "name": "phar-io/manifest",
+          "value": 1282968
+        },
+        {
+          "rank": 37,
+          "name": "theseer/tokenizer",
+          "value": 1282539
+        },
+        {
+          "rank": 38,
+          "name": "symfony/polyfill-ctype",
+          "value": 1272215
+        },
+        {
+          "rank": 39,
+          "name": "mockery/mockery",
+          "value": 1270425
+        },
+        {
+          "rank": 40,
+          "name": "vlucas/phpdotenv",
+          "value": 1251901
+        },
+        {
+          "rank": 41,
+          "name": "laravel/framework",
+          "value": 1244687
+        },
+        {
+          "rank": 42,
+          "name": "nesbot/carbon",
+          "value": 1242999
+        },
+        {
+          "rank": 43,
+          "name": "egulias/email-validator",
+          "value": 1222416
+        },
+        {
+          "rank": 44,
+          "name": "symfony/service-contracts",
+          "value": 1205244
+        },
+        {
+          "rank": 45,
+          "name": "league/flysystem",
+          "value": 1203681
+        },
+        {
+          "rank": 46,
+          "name": "psy/psysh",
+          "value": 1198142
+        },
+        {
+          "rank": 47,
+          "name": "hamcrest/hamcrest-php",
+          "value": 1196882
+        },
+        {
+          "rank": 48,
+          "name": "psr/simple-cache",
+          "value": 1196712
+        },
+        {
+          "rank": 49,
+          "name": "symfony/event-dispatcher-contracts",
+          "value": 1180671
+        },
+        {
+          "rank": 50,
+          "name": "ramsey/uuid",
+          "value": 1175854
+        },
+        {
+          "rank": 51,
+          "name": "symfony/polyfill-intl-idn",
+          "value": 1171607
+        },
+        {
+          "rank": 52,
+          "name": "psr/http-message",
+          "value": 1170718
+        },
+        {
+          "rank": 53,
+          "name": "symfony/translation-contracts",
+          "value": 1157811
+        },
+        {
+          "rank": 54,
+          "name": "laravel/tinker",
+          "value": 1144508
+        },
+        {
+          "rank": 55,
+          "name": "tijsverkoyen/css-to-inline-styles",
+          "value": 1141910
+        },
+        {
+          "rank": 56,
+          "name": "guzzlehttp/guzzle",
+          "value": 1138494
+        },
+        {
+          "rank": 57,
+          "name": "symfony/mime",
+          "value": 1132127
+        },
+        {
+          "rank": 58,
+          "name": "guzzlehttp/psr7",
+          "value": 1125960
+        },
+        {
+          "rank": 59,
+          "name": "filp/whoops",
+          "value": 1125057
+        },
+        {
+          "rank": 60,
+          "name": "sebastian/type",
+          "value": 1112243
+        },
+        {
+          "rank": 61,
+          "name": "nunomaduro/collision",
+          "value": 1101195
+        },
+        {
+          "rank": 62,
+          "name": "dragonmantank/cron-expression",
+          "value": 1098291
+        },
+        {
+          "rank": 63,
+          "name": "phpoption/phpoption",
+          "value": 1095745
+        },
+        {
+          "rank": 64,
+          "name": "symfony/deprecation-contracts",
+          "value": 1095735
+        },
+        {
+          "rank": 65,
+          "name": "symfony/error-handler",
+          "value": 1095209
+        },
+        {
+          "rank": 66,
+          "name": "guzzlehttp/promises",
+          "value": 1077528
+        },
+        {
+          "rank": 67,
+          "name": "symfony/polyfill-intl-normalizer",
+          "value": 1076620
+        },
+        {
+          "rank": 68,
+          "name": "symfony/polyfill-php80",
+          "value": 1055970
+        },
+        {
+          "rank": 69,
+          "name": "ralouphie/getallheaders",
+          "value": 1051748
+        },
+        {
+          "rank": 70,
+          "name": "psr/event-dispatcher",
+          "value": 1038617
+        },
+        {
+          "rank": 71,
+          "name": "symfony/polyfill-intl-grapheme",
+          "value": 1031593
+        },
+        {
+          "rank": 72,
+          "name": "symfony/string",
+          "value": 1030889
+        },
+        {
+          "rank": 73,
+          "name": "phpunit/php-invoker",
+          "value": 971906
+        },
+        {
+          "rank": 74,
+          "name": "sebastian/cli-parser",
+          "value": 966188
+        },
+        {
+          "rank": 75,
+          "name": "sebastian/lines-of-code",
+          "value": 966169
+        },
+        {
+          "rank": 76,
+          "name": "sebastian/complexity",
+          "value": 966167
+        },
+        {
+          "rank": 77,
+          "name": "league/commonmark",
+          "value": 954791
+        },
+        {
+          "rank": 78,
+          "name": "doctrine/instantiator",
+          "value": 941651
+        },
+        {
+          "rank": 79,
+          "name": "voku/portable-ascii",
+          "value": 935098
+        },
+        {
+          "rank": 80,
+          "name": "brick/math",
+          "value": 930114
+        },
+        {
+          "rank": 81,
+          "name": "sebastian/code-unit",
+          "value": 928357
+        },
+        {
+          "rank": 82,
+          "name": "ramsey/collection",
+          "value": 926034
+        },
+        {
+          "rank": 83,
+          "name": "symfony/yaml",
+          "value": 924836
+        },
+        {
+          "rank": 84,
+          "name": "psr/http-client",
+          "value": 919660
+        },
+        {
+          "rank": 85,
+          "name": "psr/http-factory",
+          "value": 902053
+        },
+        {
+          "rank": 86,
+          "name": "league/mime-type-detection",
+          "value": 901585
+        },
+        {
+          "rank": 87,
+          "name": "fakerphp/faker",
+          "value": 900443
+        },
+        {
+          "rank": 88,
+          "name": "graham-campbell/result-type",
+          "value": 864396
+        },
+        {
+          "rank": 89,
+          "name": "symfony/polyfill-php72",
+          "value": 860697
+        },
+        {
+          "rank": 90,
+          "name": "phpdocumentor/reflection-docblock",
+          "value": 835056
+        },
+        {
+          "rank": 91,
+          "name": "sebastian/resource-operations",
+          "value": 786834
+        },
+        {
+          "rank": 92,
+          "name": "laravel/sail",
+          "value": 785104
+        },
+        {
+          "rank": 93,
+          "name": "nette/utils",
+          "value": 780319
+        },
+        {
+          "rank": 94,
+          "name": "dflydev/dot-access-data",
+          "value": 778641
+        },
+        {
+          "rank": 95,
+          "name": "laravel/serializable-closure",
+          "value": 776660
+        },
+        {
+          "rank": 96,
+          "name": "phpdocumentor/type-resolver",
+          "value": 775684
+        },
+        {
+          "rank": 97,
+          "name": "phpdocumentor/reflection-common",
+          "value": 775490
+        },
+        {
+          "rank": 98,
+          "name": "nette/schema",
+          "value": 770002
+        },
+        {
+          "rank": 99,
+          "name": "league/config",
+          "value": 766742
+        },
+        {
+          "rank": 100,
+          "name": "symfony/mailer",
+          "value": 722426
+        }
+      ]
+    },
+    "RubyGems": {
+      "language": "Ruby",
+      "registry": "rubygems.org",
+      "source_url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100",
+      "packages": [
+        {
+          "rank": 1,
+          "name": "i18n",
+          "value": 1764652
+        },
+        {
+          "rank": 2,
+          "name": "activesupport",
+          "value": 1709446
+        },
+        {
+          "rank": 3,
+          "name": "tzinfo",
+          "value": 1684252
+        },
+        {
+          "rank": 4,
+          "name": "rake",
+          "value": 1515145
+        },
+        {
+          "rank": 5,
+          "name": "minitest",
+          "value": 1490421
+        },
+        {
+          "rank": 6,
+          "name": "nokogiri",
+          "value": 1376591
+        },
+        {
+          "rank": 7,
+          "name": "rack",
+          "value": 1267233
+        },
+        {
+          "rank": 8,
+          "name": "ffi",
+          "value": 1263661
+        },
+        {
+          "rank": 9,
+          "name": "concurrent-ruby",
+          "value": 1251003
+        },
+        {
+          "rank": 10,
+          "name": "sass",
+          "value": 1234027
+        },
+        {
+          "rank": 11,
+          "name": "addressable",
+          "value": 1209667
+        },
+        {
+          "rank": 12,
+          "name": "rack-test",
+          "value": 1168756
+        },
+        {
+          "rank": 13,
+          "name": "execjs",
+          "value": 1166152
+        },
+        {
+          "rank": 14,
+          "name": "thread_safe",
+          "value": 1163963
+        },
+        {
+          "rank": 15,
+          "name": "thor",
+          "value": 1162900
+        },
+        {
+          "rank": 16,
+          "name": "builder",
+          "value": 1147595
+        },
+        {
+          "rank": 17,
+          "name": "activerecord",
+          "value": 1116324
+        },
+        {
+          "rank": 18,
+          "name": "activemodel",
+          "value": 1115681
+        },
+        {
+          "rank": 19,
+          "name": "rails",
+          "value": 1108396
+        },
+        {
+          "rank": 20,
+          "name": "rb-fsevent",
+          "value": 1078622
+        },
+        {
+          "rank": 21,
+          "name": "actionpack",
+          "value": 1078399
+        },
+        {
+          "rank": 22,
+          "name": "railties",
+          "value": 1077516
+        },
+        {
+          "rank": 23,
+          "name": "mail",
+          "value": 1074255
+        },
+        {
+          "rank": 24,
+          "name": "rb-inotify",
+          "value": 1066847
+        },
+        {
+          "rank": 25,
+          "name": "actionmailer",
+          "value": 1066767
+        },
+        {
+          "rank": 26,
+          "name": "coffee-script",
+          "value": 1065796
+        },
+        {
+          "rank": 27,
+          "name": "coffee-script-source",
+          "value": 1063718
+        },
+        {
+          "rank": 28,
+          "name": "public_suffix",
+          "value": 1059971
+        },
+        {
+          "rank": 29,
+          "name": "listen",
+          "value": 1044874
+        },
+        {
+          "rank": 30,
+          "name": "sprockets",
+          "value": 1024001
+        },
+        {
+          "rank": 31,
+          "name": "tilt",
+          "value": 1012206
+        },
+        {
+          "rank": 32,
+          "name": "sprockets-rails",
+          "value": 859228
+        },
+        {
+          "rank": 33,
+          "name": "mini_portile2",
+          "value": 854911
+        },
+        {
+          "rank": 34,
+          "name": "json",
+          "value": 854071
+        },
+        {
+          "rank": 35,
+          "name": "rubyzip",
+          "value": 844565
+        },
+        {
+          "rank": 36,
+          "name": "tzinfo-data",
+          "value": 829090
+        },
+        {
+          "rank": 37,
+          "name": "sass-rails",
+          "value": 824211
+        },
+        {
+          "rank": 38,
+          "name": "multi_json",
+          "value": 810316
+        },
+        {
+          "rank": 39,
+          "name": "actionview",
+          "value": 810022
+        },
+        {
+          "rank": 40,
+          "name": "arel",
+          "value": 783324
+        },
+        {
+          "rank": 41,
+          "name": "jbuilder",
+          "value": 778732
+        },
+        {
+          "rank": 42,
+          "name": "uglifier",
+          "value": 739632
+        },
+        {
+          "rank": 43,
+          "name": "loofah",
+          "value": 739403
+        },
+        {
+          "rank": 44,
+          "name": "bundler",
+          "value": 735626
+        },
+        {
+          "rank": 45,
+          "name": "rails-dom-testing",
+          "value": 727656
+        },
+        {
+          "rank": 46,
+          "name": "rails-html-sanitizer",
+          "value": 727536
+        },
+        {
+          "rank": 47,
+          "name": "method_source",
+          "value": 724894
+        },
+        {
+          "rank": 48,
+          "name": "activejob",
+          "value": 722623
+        },
+        {
+          "rank": 49,
+          "name": "globalid",
+          "value": 722482
+        },
+        {
+          "rank": 50,
+          "name": "mime-types",
+          "value": 710797
+        },
+        {
+          "rank": 51,
+          "name": "sqlite3",
+          "value": 681073
+        },
+        {
+          "rank": 52,
+          "name": "coffee-rails",
+          "value": 670773
+        },
+        {
+          "rank": 53,
+          "name": "jekyll",
+          "value": 657974
+        },
+        {
+          "rank": 54,
+          "name": "sass-listen",
+          "value": 635535
+        },
+        {
+          "rank": 55,
+          "name": "unicode-display_width",
+          "value": 625312
+        },
+        {
+          "rank": 56,
+          "name": "jquery-rails",
+          "value": 619996
+        },
+        {
+          "rank": 57,
+          "name": "kramdown",
+          "value": 617724
+        },
+        {
+          "rank": 58,
+          "name": "safe_yaml",
+          "value": 617417
+        },
+        {
+          "rank": 59,
+          "name": "web-console",
+          "value": 613713
+        },
+        {
+          "rank": 60,
+          "name": "turbolinks",
+          "value": 611432
+        },
+        {
+          "rank": 61,
+          "name": "erubis",
+          "value": 611048
+        },
+        {
+          "rank": 62,
+          "name": "byebug",
+          "value": 610148
+        },
+        {
+          "rank": 63,
+          "name": "rouge",
+          "value": 609379
+        },
+        {
+          "rank": 64,
+          "name": "eventmachine",
+          "value": 599819
+        },
+        {
+          "rank": 65,
+          "name": "puma",
+          "value": 595299
+        },
+        {
+          "rank": 66,
+          "name": "spring",
+          "value": 584071
+        },
+        {
+          "rank": 67,
+          "name": "liquid",
+          "value": 581897
+        },
+        {
+          "rank": 68,
+          "name": "websocket-driver",
+          "value": 577948
+        },
+        {
+          "rank": 69,
+          "name": "nio4r",
+          "value": 577907
+        },
+        {
+          "rank": 70,
+          "name": "websocket-extensions",
+          "value": 573231
+        },
+        {
+          "rank": 71,
+          "name": "mini_mime",
+          "value": 572579
+        },
+        {
+          "rank": 72,
+          "name": "colorator",
+          "value": 572039
+        },
+        {
+          "rank": 73,
+          "name": "faraday",
+          "value": 568899
+        },
+        {
+          "rank": 74,
+          "name": "jekyll-sass-converter",
+          "value": 565706
+        },
+        {
+          "rank": 75,
+          "name": "mercenary",
+          "value": 564604
+        },
+        {
+          "rank": 76,
+          "name": "rdoc",
+          "value": 564563
+        },
+        {
+          "rank": 77,
+          "name": "jekyll-watch",
+          "value": 563357
+        },
+        {
+          "rank": 78,
+          "name": "pg",
+          "value": 561931
+        },
+        {
+          "rank": 79,
+          "name": "actioncable",
+          "value": 560227
+        },
+        {
+          "rank": 80,
+          "name": "capybara",
+          "value": 543919
+        },
+        {
+          "rank": 81,
+          "name": "http_parser.rb",
+          "value": 543445
+        },
+        {
+          "rank": 82,
+          "name": "crass",
+          "value": 537352
+        },
+        {
+          "rank": 83,
+          "name": "jekyll-sitemap",
+          "value": 535771
+        },
+        {
+          "rank": 84,
+          "name": "zeitwerk",
+          "value": 531498
+        },
+        {
+          "rank": 85,
+          "name": "multipart-post",
+          "value": 525448
+        },
+        {
+          "rank": 86,
+          "name": "rexml",
+          "value": 521563
+        },
+        {
+          "rank": 87,
+          "name": "xpath",
+          "value": 520870
+        },
+        {
+          "rank": 88,
+          "name": "pathutil",
+          "value": 518145
+        },
+        {
+          "rank": 89,
+          "name": "forwardable-extended",
+          "value": 517540
+        },
+        {
+          "rank": 90,
+          "name": "em-websocket",
+          "value": 516280
+        },
+        {
+          "rank": 91,
+          "name": "terminal-table",
+          "value": 515534
+        },
+        {
+          "rank": 92,
+          "name": "jekyll-feed",
+          "value": 513592
+        },
+        {
+          "rank": 93,
+          "name": "erubi",
+          "value": 512447
+        },
+        {
+          "rank": 94,
+          "name": "diff-lcs",
+          "value": 500685
+        },
+        {
+          "rank": 95,
+          "name": "rspec-expectations",
+          "value": 492360
+        },
+        {
+          "rank": 96,
+          "name": "rspec-core",
+          "value": 491430
+        },
+        {
+          "rank": 97,
+          "name": "rspec-mocks",
+          "value": 490882
+        },
+        {
+          "rank": 98,
+          "name": "github-pages",
+          "value": 485767
+        },
+        {
+          "rank": 99,
+          "name": "jekyll-seo-tag",
+          "value": 462269
+        },
+        {
+          "rank": 100,
+          "name": "typhoeus",
+          "value": 458883
+        }
+      ]
+    }
+  }
+}
