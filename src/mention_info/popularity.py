@@ -140,15 +140,15 @@ def assess_packages(packages: Any, *, catalog: dict[str, Any] | None = None) -> 
 
 
 def format_popularity(assessment: dict[str, Any] | None) -> str:
+    """通知には上位100一覧に含まれるパッケージだけを表示する。"""
     if not assessment or not assessment.get("results"):
-        return "判定不能（パッケージ情報なし）"
+        return ""
     descriptions = []
     for result in assessment["results"]:
-        prefix = f"{result['ecosystem']} / {result['name']}"
-        if result["status"] == "unknown":
-            descriptions.append(f"{prefix}: 判定不能（対象外のエコシステム）")
+        if result["status"] != "top100":
             continue
-        status = f"上位100内・{result['rank']}位" if result["status"] == "top100" else "一覧外"
+        prefix = f"{result['ecosystem']} / {result['name']}"
+        status = f"上位100内・{result['rank']}位"
         value = f"、依存リポジトリ{result['value']:,}件" if result["value"] is not None else ""
         descriptions.append(
             f"{prefix}: {status}（{result['language']}{value}、一覧取得{result['snapshot_at']}、"

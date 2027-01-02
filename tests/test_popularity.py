@@ -140,6 +140,51 @@ class PopularityTests(unittest.TestCase):
         report = cli.validate_report({"findings": [{**finding(), "title": "friendly-libの事案"}]})
         self.assertEqual(report["findings"][0]["library_popularity"]["status"], "unknown")
 
+    def test_popularity_text_is_empty_without_top100_matches(self):
+        cases = [None, self.assess([]),
+                 self.assess([{"ecosystem": "PyPI", "name": "unlisted"}]),
+                 self.assess([{"ecosystem": "Docker", "name": "example/image"}])]
+        for assessment in cases:
+            with self.subTest(assessment=assessment):
+                self.assertEqual(popularity.format_popularity(assessment), "")
+
+    def test_notification_omits_popularity_field_without_matches(self):
+        outside = {"ecosystem": "PyPI", "name": "unlisted"}
+        unknown = {"ecosystem": "Docker", "name": "example/image"}
+        for packages in (None, [], [outside], [unknown], [outside, unknown]):
+            with self.subTest(packages=packages), \
+                    patch.object(popularity, "load_catalog", return_value=self.catalog):
+                report = cli.validate_report({"findings": [finding(packages=packages)]})
+                message = cli.format_message(report)
+                self.assertIn("*HIGH*", message)
+                self.assertIn("架空の要約", message)
+                self.assertIn("<!here>", message)
+                self.assertNotIn("上位100", message)
+                self.assertNotIn("一覧外", message)
+                self.assertNotIn("判定不能", message)
+
+    def test_mixed_notification_shows_only_matches_and_keeps_full_assessment(self):
+        packages = [{"ecosystem": "PyPI", "name": "friendly-lib"},
+                    {"ecosystem": "PyPI", "name": "unlisted"},
+                    {"ecosystem": "Docker", "name": "example/image"},
+                    {"ecosystem": "npm", "name": "@scope/client"}]
+        with patch.object(popularity, "load_catalog", return_value=self.catalog):
+            report = cli.validate_report({"findings": [finding(packages=packages)]})
+        original = copy.deepcopy(report)
+        message = cli.format_message(report)
+        self.assertEqual(message.count("上位100照合:"), 1)
+        self.assertEqual(message.count("上位100内・1位"), 2)
+        self.assertIn("PyPI / friendly-lib", message)
+        self.assertIn("npm / @scope/client", message)
+        self.assertIn("依存リポジトリ1,000件", message)
+        self.assertIn(self.catalog["snapshot_at"], message)
+        self.assertIn(self.catalog["ecosystems"]["PyPI"]["source_url"], message)
+        for hidden in ("unlisted", "example/image", "一覧外", "判定不能"):
+            self.assertNotIn(hidden, message)
+        self.assertEqual(report, original)
+        self.assertEqual([r["status"] for r in report["findings"][0]["library_popularity"]["results"]],
+                         ["top100", "outside_top100", "unknown", "top100"])
+
     def test_cli_recomputes_supplied_assessment_and_preserves_notification_policy(self):
         payload = {"findings": [
             {**finding(level, [{"ecosystem": "PyPI", "name": "friendly-lib"}]),

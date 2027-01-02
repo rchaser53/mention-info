@@ -80,8 +80,10 @@ mention-info-enrich-report < work/report.raw.json > outputs/report.json.tmp &&
 
 `results`には各パッケージの個別判定が入り、上位100内と対象外の混在でも対象外項目を残します。照合はエコシステムと完全な名前の組み合わせで行います。PyPIの大文字小文字・連続する`-_.`、NuGetの大文字小文字、Rustの大文字小文字・`-_`、Packagistの大文字小文字だけを同一名として扱います。GoやMavenの大文字小文字、npmスコープは保持します。部分一致・類似名・タイポスクワットは一致とみなしません。
 
+Slack本文の照合欄には、`top100`のパッケージだけを表示します。複数パッケージが混在していても`outside_top100`と`unknown`は表示せず、`top100`がなければ照合欄全体を省略します。保存JSONには全パッケージの判定を引き続き記録します。
+
 従来の`packages`がないレポートも使えますが、判定は`unknown`になります。対応している言語でも、パッケージ名とエコシステムを確認できなければ空配列にします。壊れた一覧や不正なパッケージ入力はエラーとし、誤った一覧外判定を付けて通知しません。
 
 正規化の参考仕様：[Pythonの名前正規化](https://packaging.python.org/en/latest/specifications/name-normalization/)、[NuGetの完全一致検索](https://learn.microsoft.com/en-us/nuget/consume-packages/finding-and-choosing-packages#search-syntax)、[crates.ioの名前衝突制限](https://doc.rust-lang.org/stable/cargo/reference/registry-index.html#name-restrictions)。
 
-通知対象のHIGH／CRITICALにはSlack本文にも判定を表示します。MEDIUM／LOWの照合結果は保存JSONに保持し、通知本文・件数・音声には含めません。音声はこれまでどおり通知対象のタイトルとsummaryを読み上げ、順位・出典はJSONとSlackで参照します。汎用`notify`形式の動作は変えません。
+通知対象のHIGH／CRITICALで上位100に該当する場合だけ、Slack本文にも判定を表示します。MEDIUM／LOWの照合結果は保存JSONに保持し、通知本文・件数・音声には含めません。音声はこれまでどおり通知対象のタイトルとsummaryを読み上げ、順位・出典はJSONとSlackで参照します。汎用`notify`形式の動作は変えません。
