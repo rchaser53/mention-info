@@ -99,7 +99,9 @@ def format_message(report: dict[str, Any]) -> str:
                 labels.append(f"情報源: {finding['source']}")
             lines.append(" · ".join(labels))
         lines.append(f"要約: {finding['summary']}")
-        lines.append(f"上位100照合: {format_popularity(finding.get('library_popularity'))}")
+        popularity_text = format_popularity(finding.get("library_popularity"))
+        if popularity_text:
+            lines.append(f"上位100照合: {popularity_text}")
     return "\n".join(lines)
 
 
